@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101318">
 <meta name="description" content="FLASH LAB - 필름 및 디지털 카메라 외장 플래시 촬영 시뮬레이터">
-<title>FLASH LAB — Film & Digital Flash Simulator v1.2.1</title>
+<title>FLASH LAB — Film & Digital Flash Simulator v1.3</title>
 <style>
 :root{color-scheme:dark;--bg:#101318;--panel:#191f27;--panel2:#202833;--line:#303b49;--text:#edf2f7;--muted:#9aa8b8;--accent:#f4b942;--blue:#7eb8ff;--green:#76d6a4;--red:#ff8585;--radius:17px}
 *{box-sizing:border-box}body{margin:0;min-width:0;width:100%;overflow-x:hidden;background:radial-gradient(ellipse 120% 42% at 50% 0%,#233142 0%,transparent 72%),var(--bg);background-attachment:fixed;color:var(--text);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -24,7 +24,7 @@ button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1160px;ma
 @media(max-width:640px){.wrap{padding:12px 11px calc(28px + env(safe-area-inset-bottom))}.top{align-items:flex-start}.hero{align-items:start;flex-direction:column}.hero h2{font-size:clamp(25px,7vw,34px)}.layout>aside{display:grid;grid-template-columns:1fr}.layout>aside .card:last-child{grid-column:auto}.grid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.stat{padding:9px 7px}.stats strong{font-size:clamp(14px,4vw,18px)}.specgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.seg{gap:6px}.seg button{flex:1 1 auto;padding:9px 10px}.actions>*{flex:1}.visual svg{min-height:190px}}
 @media(max-width:380px){.grid2{grid-template-columns:1fr}.stats small{font-size:9px}.stats strong{font-size:14px}.brand h1{font-size:18px}.seg button{font-size:11px;padding:8px 7px}}
 
-/* v1.2.1 mobile viewport and layout correction */
+/* v1.3 mobile viewport and layout correction */
 html{width:100%;min-width:0;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wrap{width:100%;max-width:1560px;min-width:0;margin-inline:auto}
 .top,.hero,.layout,.stack,.layout>aside,.card,.field{min-width:0;max-width:100%}
@@ -76,7 +76,7 @@ html{width:100%;min-width:0;overflow-x:hidden;-webkit-text-size-adjust:100%;text
 <body>
 <div class="wrap">
 <header class="top">
- <div class="brand"><div class="logo">F</div><div><div class="eyebrow">FILM & DIGITAL PHOTOGRAPHY TOOL</div><h1>FLASH LAB</h1><div class="sub">FIELD FLASH SIMULATOR · v1.2.1</div></div></div>
+ <div class="brand"><div class="logo">F</div><div><div class="eyebrow">FILM & DIGITAL PHOTOGRAPHY TOOL</div><h1>FLASH LAB</h1><div class="sub">FIELD FLASH SIMULATOR · v1.3</div></div></div>
  <span class="pill">LOCAL MODE · OFFLINE READY</span>
 </header>
 <section class="hero"><div><h2>빛을 계산하고,<br>그림자를 미리 읽다.</h2><p>카메라별 노출 특성과 플래시 동조 조건을 구분해 현장 세팅을 점검합니다.</p></div></section>
@@ -166,7 +166,21 @@ html{width:100%;min-width:0;overflow-x:hidden;-webkit-text-size-adjust:100%;text
   </section>
  </main>
  <aside class="stack">
-  <section class="card">
+  <section class="card" id="resultSimulator">
+   <h3><span class="num">LIVE</span> 피사체 조명 결과 미리보기</h3>
+   <div class="visual">
+    <canvas id="portraitPreview" width="720" height="480" role="img" aria-label="플래시 위치에 따른 인물 조명과 그림자 예상 미리보기"></canvas>
+    <div class="visualnote">플래시 아이콘을 손가락이나 마우스로 끌어 위치를 바꿔보세요. 빛의 방향과 높이가 기존 설정에 반영됩니다.</div>
+   </div>
+   <div class="stats" style="margin-top:11px">
+    <div class="stat"><small>거리 감쇠</small><strong id="distanceLoss">0.0 EV</strong></div>
+    <div class="stat"><small>플래시 영향</small><strong id="flashImpact">주광</strong></div>
+    <div class="stat"><small>그림자 방향</small><strong id="shadowDirection">후방</strong></div>
+   </div>
+   <div class="note" id="previewExplanation" style="margin-top:11px">미리보기는 GN·거리·출력·주변광 조건을 이용한 교육용 2D 근사 표현입니다.</div>
+   <div class="hint">실제 피부·의상 반사율, 벽 반사, 광원의 크기와 배광은 완전히 재현하지 않습니다. 아래 그림은 촬영 결과의 픽셀 단위 예측 사진이 아닙니다.</div>
+  </section>
+ <section class="card">
    <h3><span class="num">LIVE</span> 현재 세팅 결과 <span id="cameraBadge" class="cameraBadge">Rollei 35S</span></h3>
    <div class="stats"><div class="stat"><small>ISO 환산 GN</small><strong id="isoGn">14.1</strong></div><div class="stat"><small>적정 거리</small><strong id="maxDist">1.77m</strong></div><div class="stat"><small>노출 차이</small><strong id="ev">0.00 EV</strong></div></div>
    <div style="margin-top:13px"><div class="readrow"><span>플래시 노출 판정</span><b id="verdict">계산 중</b></div><div class="meter"><i id="exposureMeter" style="width:50%"></i></div></div>
@@ -182,7 +196,7 @@ html{width:100%;min-width:0;overflow-x:hidden;-webkit-text-size-adjust:100%;text
    <div class="tablewrap" style="margin-top:13px"><table><thead><tr><th>시간</th><th>카메라</th><th>피사체</th><th>거리</th><th>출력</th><th>ISO</th><th>셔터</th><th>조리개</th><th>EV</th><th></th></tr></thead><tbody id="records"><tr><td colspan="10" class="empty">저장된 기록이 없습니다.</td></tr></tbody></table></div>
   </section>
   <section class="card"><h3><span class="num">NOTE</span> 모델의 한계와 안전한 사용</h3>
-   <div class="note">이 도구는 GN과 거리 역제곱 법칙에 기반한 플래시 노출 참고 모델입니다. 광학 시뮬레이션이나 실제 사진 예측 렌더링이 아닙니다. 반사율, 바운스 손실, 광량 분포, 주변광의 실제 EV, 렌즈·센서의 실제 결과를 완전히 재현하지 않습니다.</div>
+   <div class="note">이 도구는 GN과 거리 역제곱 법칙에 기반한 노출 참고 모델과 교육용 2D 조명 미리보기를 제공합니다. 실제 광학 시뮬레이션이나 사진 픽셀 예측 렌더링은 아닙니다. 반사율, 바운스 손실, 광량 분포, 주변광의 실제 EV, 렌즈·센서의 실제 결과를 완전히 재현하지 않습니다.</div>
    <div class="note warning" id="safetyNote" style="margin-top:9px">Rollei 35S는 카메라의 플래시 동조 조건을 확인하세요. 필름 결과는 테스트 컷으로 검증하세요.</div>
    <div class="hint" style="margin-top:10px">Leica Q (Typ 116)는 내장 플래시가 없으며 외장 플래시를 핫슈에 연결합니다. 제조사 사양상 플래시 동조는 최대 1/500초입니다. 전자셔터에서는 플래시 동조가 보장되지 않으므로 기계식 셔터를 기준으로 사용하세요.</div>
   </section>
@@ -283,6 +297,7 @@ function render(){
  const extra=q?`<div class="readrow"><span>초점 설정</span><b>${$('focusMode').value} · ${$('focusRange').selectedOptions[0].text}</b></div><div class="readrow"><span>측광 / 노출 모드</span><b>${$('metering').value} · ${$('exposureMode').value}</b></div><div class="readrow"><span>노출 보정</span><b>${$('compensation').value} EV</b></div><div class="readrow"><span>프레임 셀렉터</span><b>${state.crop}mm</b></div>`:'';
  $('fieldGuide').innerHTML=`<div class="readrow"><span>카메라</span><b>${q?'Leica Q (Typ 116)':'Rollei 35S'}</b></div><div class="readrow"><span>피사체</span><b>${sub}</b></div><div class="readrow"><span>광원 방향</span><b>${angle===0?'정면':angle>0?'좌측':'우측'} ${Math.abs(angle)}°</b></div><div class="readrow"><span>높이</span><b>${height}</b></div><div class="readrow"><span>배경 예상</span><b>${bg}</b></div><div class="readrow"><span>배경 해석</span><b style="max-width:65%">${back}</b></div><div class="readrow"><span>높이 효과</span><b style="max-width:65%">${heightText}</b></div>${extra}`;
  drawScene(angle,height);
+ drawPortraitPreview(c,angle,height,weather,bg,sub);
  if(q&&$('focusRange').value==='macro'&&c.dist<.17)$('subjectAdvice').textContent+=' 매크로 모드의 최소 초점 거리(약 17cm)보다 가까운 거리에서는 초점을 맞출 수 없습니다.';
  if(q&&$('focusRange').value==='normal'&&c.dist<.30)$('subjectAdvice').textContent+=' 일반 모드의 최소 초점 거리(약 30cm)보다 가까운 거리에서는 초점을 맞출 수 없습니다.';
  // 카메라의 노출 보정·측광은 플래시 GN 산식과 별개이므로 GN 판정에 임의로 합산하지 않습니다.
@@ -310,6 +325,104 @@ function drawScene(angle,height){
  const sy=height==='낮은 위치'?235:height==='높은 위치'?265:245;
  $('shadow').setAttribute('d',`M220 239 L${sx} ${sy} L${sx+30} ${sy+5}Z`);
 }
+
+// 교육용 2D 피사체 조명 미리보기: 광량 계산과 명암 렌더링을 분리한 근사 모델입니다.
+let previewDrag=false;
+function drawPortraitPreview(c,angle,height,weather,bg,subject){
+ const canvas=$('portraitPreview'); if(!canvas) return;
+ const ctx=canvas.getContext('2d'), W=canvas.width,H=canvas.height;
+ const ambientMap={'해질녘·야간':0.10,'맑은 낮':0.88,'흐린 낮':0.58,'그늘':0.38,'실내 조명':0.30};
+ const bgMap={'어두움':0.10,'보통':0.38,'밝음':0.78};
+ const ambient=Math.min(1,ambientMap[weather]??.3);
+ const bgLevel=bgMap[bg]??.38;
+ const side=Math.max(-1,Math.min(1,Math.sin(angle*Math.PI/180)));
+ const sourceX=360-side*245;
+ const sourceY=height==='높은 위치'?45:height==='낮은 위치'?390:height==='눈높이'?180:115;
+ const distanceFactor=1/Math.max(.09,c.dist*c.dist);
+ const flashLevel=c.flashOn?Math.min(1.35,Math.sqrt(Math.max(0,distanceFactor))*Math.sqrt(c.power)*Math.sqrt(c.iso/100)*(c.gn100/20)*c.diff):0;
+ const mix=Math.max(0,Math.min(1,flashLevel/(flashLevel+ambient*1.5+.08)));
+ const bgLum=Math.max(.035,Math.min(.9,bgLevel*(.25+ambient*.75)));
+ const bgGrad=ctx.createLinearGradient(0,0,0,H);
+ bgGrad.addColorStop(0,`rgb(${Math.round(17+bgLum*55)},${Math.round(25+bgLum*58)},${Math.round(37+bgLum*68)})`);
+ bgGrad.addColorStop(1,`rgb(${Math.round(8+bgLum*28)},${Math.round(13+bgLum*32)},${Math.round(20+bgLum*38)})`);
+ ctx.clearRect(0,0,W,H);ctx.fillStyle=bgGrad;ctx.fillRect(0,0,W,H);
+ // 배경에 플래시가 직접 닿는 정도를 거리와 출력의 근사치로 표현
+ if(c.flashOn){
+  const glow=ctx.createRadialGradient(sourceX,sourceY,8,360,245,390);
+  glow.addColorStop(0,`rgba(255,195,105,${Math.min(.28,flashLevel*.12)})`);glow.addColorStop(1,'rgba(255,195,105,0)');
+  ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+ }
+ // 인물 뒤 그림자: 광원 반대 방향으로 이동
+ const shadowX=360+side*88+(height==='낮은 위치'?-12:height==='높은 위치'?18:0);
+ ctx.save();ctx.translate(shadowX,390);ctx.scale(1.0,.42);
+ ctx.fillStyle=`rgba(0,0,0,${.2+mix*.28})`;ctx.beginPath();ctx.ellipse(0,0,105,38,0,0,Math.PI*2);ctx.fill();ctx.restore();
+ // 몸통
+ const shirt=ctx.createLinearGradient(240,0,500,0);
+ shirt.addColorStop(0,'#24384b');shirt.addColorStop(.5,'#668098');shirt.addColorStop(1,'#1d2b3b');
+ ctx.fillStyle=shirt;ctx.beginPath();ctx.moveTo(245,470);ctx.quadraticCurveTo(235,340,260,280);ctx.quadraticCurveTo(360,235,460,280);ctx.quadraticCurveTo(485,340,475,470);ctx.closePath();ctx.fill();
+ // 목과 얼굴
+ ctx.fillStyle='#b98262';ctx.fillRect(330,245,60,62);
+ const face=ctx.createRadialGradient(360-side*42-(sourceX<360?-20:20),190,10,360,195,105);
+ const warm=Math.round(115+mix*35);
+ face.addColorStop(0,`rgb(${Math.min(255,warm+65)},${Math.min(220,warm+18)},${Math.min(190,warm-5)})`);
+ face.addColorStop(.62,'#b98262');face.addColorStop(1,'#49362f');
+ ctx.fillStyle=face;ctx.beginPath();ctx.ellipse(360,190,78,105,0,0,Math.PI*2);ctx.fill();
+ // 머리카락
+ ctx.fillStyle='#20232a';ctx.beginPath();ctx.ellipse(360,112,79,42,0,0,Math.PI*2);ctx.fill();
+ ctx.fillRect(282,110,18,72);ctx.fillRect(420,110,18,72);
+ // 얼굴 음영 경계: 광원 반대편에 부드러운 그림자 면
+ const shadeX=side>=0?405:315;
+ const shade=ctx.createLinearGradient(shadeX-25,0,shadeX+55,0);
+ shade.addColorStop(0,'rgba(20,18,20,0)');shade.addColorStop(1,`rgba(15,17,23,${.16+mix*.48})`);
+ ctx.fillStyle=shade;ctx.beginPath();ctx.ellipse(360,190,78,105,0,0,Math.PI*2);ctx.fill();
+ // 얼굴의 간단한 특징
+ ctx.strokeStyle='rgba(42,30,28,.8)';ctx.lineWidth=4;ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(325,180);ctx.lineTo(343,180);ctx.moveTo(378,180);ctx.lineTo(395,180);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(360,185);ctx.lineTo(352,218);ctx.lineTo(365,221);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(345,245);ctx.quadraticCurveTo(360,252,376,244);ctx.stroke();
+ // 광원 위치와 조사 경로 표시
+ if(c.flashOn){
+  ctx.save();ctx.setLineDash([10,9]);ctx.strokeStyle='rgba(255,211,111,.85)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(sourceX,sourceY);ctx.lineTo(360,192);ctx.stroke();ctx.restore();
+  ctx.shadowColor='#ffc85b';ctx.shadowBlur=24;ctx.fillStyle='#f5b942';ctx.fillRect(sourceX-18,sourceY-13,36,26);ctx.shadowBlur=0;
+  ctx.fillStyle='#241d12';ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText('F',sourceX,sourceY+5);
+ }
+ ctx.fillStyle='rgba(238,244,250,.82)';ctx.font='15px system-ui';ctx.textAlign='left';
+ ctx.fillText(subject==='인물'?'PORTRAIT LIGHT PREVIEW':'OBJECT LIGHT PREVIEW',22,30);
+ ctx.fillStyle='rgba(238,244,250,.62)';ctx.font='12px system-ui';ctx.fillText(`FLASH ${c.flashOn?'ON':'OFF'}  ·  ISO ${c.iso}  ·  f/${c.f}`,22,52);
+ const loss=c.flashOn?2*Math.log2(Math.max(.01,c.dist)):0;
+ $('distanceLoss').textContent=c.flashOn?(loss>0?'+':'')+loss.toFixed(2)+' EV':'—';
+ $('flashImpact').textContent=!c.flashOn?'주변광만':mix>.68?'주광':mix>.32?'혼합광':'보조광';
+ $('shadowDirection').textContent=side>.25?'오른쪽':side<-.25?'왼쪽':height==='높은 위치'?'아래쪽':'후방';
+ $('previewExplanation').textContent=!c.flashOn
+  ?'플래시를 끈 상태입니다. 주변광과 배경 밝기 설정을 바탕으로 한 저조도/고조도 예시입니다.'
+  :`이론상 거리 변화에 따른 광량은 1m 기준 ${loss>0?loss.toFixed(2)+'EV 감소':Math.abs(loss).toFixed(2)+'EV 증가'}입니다. 현재 모델에서는 ${$('flashImpact').textContent} 성격으로 표현합니다. 실제 노출 판정은 위 GN 계산 결과를 함께 확인하세요.`;
+}
+function previewPoint(ev){
+ const canvas=$('portraitPreview'),r=canvas.getBoundingClientRect();
+ const x=(ev.clientX-r.left)/r.width*720,y=(ev.clientY-r.top)/r.height*480;
+ return {x,y};
+}
+$('portraitPreview').addEventListener('pointerdown',ev=>{
+ previewDrag=true;$('portraitPreview').setPointerCapture(ev.pointerId);
+ const p=previewPoint(ev);applyPreviewPosition(p);
+});
+$('portraitPreview').addEventListener('pointermove',ev=>{
+ if(!previewDrag)return;applyPreviewPosition(previewPoint(ev));
+});
+$('portraitPreview').addEventListener('pointerup',()=>previewDrag=false);
+$('portraitPreview').addEventListener('pointercancel',()=>previewDrag=false);
+function applyPreviewPosition(p){
+ const dx=p.x-360,dy=p.y-190;
+ let angle=Math.round(Math.asin(Math.max(-.98,Math.min(.98,-dx/245)))*180/Math.PI);
+ angle=Math.max(-90,Math.min(90,angle));
+ state.angle=angle;
+ $('angleSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('active',Number(b.dataset.v)===angle));
+ if(flashMount==='hotshoe')setFlashMount('offcamera');
+ $('offCameraSide').value=dx< -35?'right':dx>35?'left':'high';
+ $('height').value=dy< -65?'높은 위치':dy>75?'낮은 위치':'눈높이';
+ render();
+}
+
 function cropUpdate(){
  const data={28:['28mm 원본 화각 · 약 24.2MP',24.2],35:['35mm 환산 크롭 · 약 15MP',15],50:['50mm 환산 크롭 · 약 8MP',8]};
  $('cropInfo').textContent=data[state.crop][0];
