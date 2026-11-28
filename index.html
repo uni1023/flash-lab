@@ -3,456 +3,182 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101318">
-<meta name="description" content="FLASH LAB - 필름 및 디지털 카메라 외장 플래시 촬영 시뮬레이터">
-<title>FLASH LAB — Film & Digital Flash Simulator v1.3</title>
+<meta name="theme-color" content="#111315">
+<title>ROLLI LOG — Film Camera Journal</title>
 <style>
-:root{color-scheme:dark;--bg:#101318;--panel:#191f27;--panel2:#202833;--line:#303b49;--text:#edf2f7;--muted:#9aa8b8;--accent:#f4b942;--blue:#7eb8ff;--green:#76d6a4;--red:#ff8585;--radius:17px}
-*{box-sizing:border-box}body{margin:0;min-width:0;width:100%;overflow-x:hidden;background:radial-gradient(ellipse 120% 42% at 50% 0%,#233142 0%,transparent 72%),var(--bg);background-attachment:fixed;color:var(--text);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1160px;margin:auto;padding:20px 18px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#f7c65d,#dc8730);display:grid;place-items:center;color:#171717;font-size:22px;font-weight:900;box-shadow:0 8px 30px #e59c3830}.eyebrow{font-size:11px;letter-spacing:.17em;color:var(--accent);font-weight:800}.brand h1{font-size:22px;line-height:1.1;margin:2px 0}.sub{font-size:12px;color:var(--muted)}.pill{border:1px solid #3b594b;color:var(--green);background:#183126;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:700}
-.hero{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:8px 0 18px}.hero h2{font-size:clamp(25px,4vw,37px);margin:0 0 5px;letter-spacing:-.04em}.hero p{margin:0;color:var(--muted);max-width:650px;font-size:13px}.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(330px,.95fr);gap:16px;align-items:start}.stack{display:grid;gap:15px}.card{background:linear-gradient(160deg,#1b222c,#171d25);border:1px solid var(--line);border-radius:var(--radius);padding:17px;box-shadow:0 12px 30px #0002}.card h3{font-size:15px;margin:0 0 14px;display:flex;align-items:center;gap:9px}.num{font-size:10px;color:#171717;background:var(--accent);border-radius:7px;padding:3px 6px;font-weight:900}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{min-width:0}.field label,.label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}.field select,.field input[type=number],.field input[type=text]{width:100%;border:1px solid var(--line);background:#111820;color:var(--text);padding:11px 12px;border-radius:10px;outline:none}.field select:focus,.field input:focus{border-color:var(--blue)}.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button,.choice{border:1px solid var(--line);background:#121922;color:var(--muted);padding:8px 11px;border-radius:9px;font-size:12px}.seg button.active,.choice.active{background:#3b3020;border-color:#a9792d;color:#ffd47b}.rangehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}.value{font-size:18px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}.range{width:100%;accent-color:var(--accent)}.hint{font-size:11px;color:var(--muted);margin-top:5px}.check{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px;margin-top:12px}.check input{accent-color:var(--accent);width:17px;height:17px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#111820;border:1px solid var(--line);padding:11px;border-radius:12px}.stat small{display:block;color:var(--muted);font-size:10px}.stat strong{display:block;font-size:19px;margin-top:4px;font-variant-numeric:tabular-nums}.status{display:inline-flex;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800;margin-top:9px}.ok{color:var(--green);background:#19372b}.warn{color:#ffd27c;background:#3b2d18}.bad{color:var(--red);background:#3a2025}
-.visual{padding:10px;background:#10171e;border:1px solid var(--line);border-radius:13px}.visual svg{width:100%;height:auto;display:block}.visualnote{font-size:11px;color:var(--muted);padding:3px 4px 1px}.legend{display:flex;gap:13px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin-top:8px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.readout{display:grid;gap:9px}.readrow{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid #293340;padding-bottom:8px;font-size:12px}.readrow span{color:var(--muted)}.readrow b{text-align:right}.meter{height:9px;border-radius:99px;background:#303b49;overflow:hidden;margin-top:7px}.meter>i{display:block;height:100%;background:linear-gradient(90deg,#4d8bc7,#f2bd52);border-radius:99px}.actions{display:flex;gap:8px;flex-wrap:wrap}.primary,.secondary,.danger{border:0;border-radius:10px;padding:11px 14px;font-weight:800;font-size:12px}.primary{background:var(--accent);color:#171717}.secondary{background:#293544;color:var(--text);border:1px solid #3b4a5b}.danger{background:#3a2025;color:#ffaaaa;border:1px solid #63323b}.smallbtn{padding:6px 9px;font-size:11px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:720px;font-size:11px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600}td{color:#e2e9f0}.empty{text-align:center;color:var(--muted);padding:25px;font-size:12px}.note{background:#252a30;border-left:3px solid var(--accent);padding:11px 12px;border-radius:8px;color:#c7d0da;font-size:11px}.foot{color:#778596;font-size:10px;text-align:center;margin-top:22px}.hidden{display:none!important}.cameraBadge{display:inline-block;color:#9ccaff;background:#182b40;border:1px solid #315273;padding:4px 8px;border-radius:8px;font-size:11px;margin-left:5px}.specgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.spec{background:#111820;border:1px solid var(--line);padding:9px;border-radius:10px}.spec small{display:block;color:var(--muted);font-size:10px}.spec b{font-size:13px}.warning{border-left-color:#ff8585;background:#302126}
-/* Responsive v1.2 */
-.wrap{width:min(100%,1480px);padding:clamp(12px,2.2vw,30px) clamp(12px,2.4vw,32px) 50px}
-.layout{grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);gap:clamp(12px,1.5vw,22px)}
-.card{padding:clamp(13px,1.5vw,21px)}
-.field select,.field input[type=number],.field input[type=text]{min-height:46px}
-.seg button,.choice{min-height:42px}
-.range{min-height:28px;touch-action:pan-y}
-@media(min-width:1500px){.wrap{max-width:1560px}}
-@media(max-width:980px){.layout{grid-template-columns:1fr}.layout>aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.layout>aside .card:last-child{grid-column:1/-1}}
-@media(max-width:640px){.wrap{padding:12px 11px calc(28px + env(safe-area-inset-bottom))}.top{align-items:flex-start}.hero{align-items:start;flex-direction:column}.hero h2{font-size:clamp(25px,7vw,34px)}.layout>aside{display:grid;grid-template-columns:1fr}.layout>aside .card:last-child{grid-column:auto}.grid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.stat{padding:9px 7px}.stats strong{font-size:clamp(14px,4vw,18px)}.specgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.seg{gap:6px}.seg button{flex:1 1 auto;padding:9px 10px}.actions>*{flex:1}.visual svg{min-height:190px}}
-@media(max-width:380px){.grid2{grid-template-columns:1fr}.stats small{font-size:9px}.stats strong{font-size:14px}.brand h1{font-size:18px}.seg button{font-size:11px;padding:8px 7px}}
-
-/* v1.3 mobile viewport and layout correction */
-html{width:100%;min-width:0;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.wrap{width:100%;max-width:1560px;min-width:0;margin-inline:auto}
-.top,.hero,.layout,.stack,.layout>aside,.card,.field{min-width:0;max-width:100%}
-.hero>div{width:100%;min-width:0}
-.hero p{max-width:100%;overflow-wrap:anywhere}
-.layout{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
-.layout>main,.layout>aside{min-width:0}
-.visual{min-width:0;overflow:hidden}
-.visual svg{max-width:100%}
-@media(max-width:980px){
-  .layout{grid-template-columns:minmax(0,1fr)}
-  .layout>aside{grid-template-columns:minmax(0,1fr)}
-  .layout>aside .card:last-child{grid-column:auto}
-}
-@media(max-width:640px){
-  body{background:radial-gradient(ellipse 150% 30% at 50% 0%,#233142 0%,transparent 76%),var(--bg);background-attachment:scroll}
-  .wrap{width:100%;max-width:100%;padding:12px 11px calc(28px + env(safe-area-inset-bottom))}
-  .top{width:100%;flex-wrap:wrap;align-items:center}
-  .brand{min-width:0;flex:1 1 220px}
-  .pill{flex:0 1 auto;max-width:100%;white-space:normal}
-  .hero{width:100%;display:block;margin:8px 0 18px}
-  .hero h2{max-width:100%;font-size:clamp(25px,7vw,34px);overflow-wrap:break-word}
-  .layout{display:grid;grid-template-columns:minmax(0,1fr);width:100%;gap:12px}
-  .layout>main,.layout>aside{width:100%;min-width:0}
-  .layout>aside{display:grid;grid-template-columns:minmax(0,1fr)}
-  .card{width:100%;padding:clamp(12px,3.5vw,17px)}
-  .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .field select,.field input{max-width:100%;min-width:0}
-  .tablewrap{max-width:100%;overflow-x:auto}
-}
-@media(max-width:380px){
-  .grid2{grid-template-columns:minmax(0,1fr)}
-  .top{gap:9px}
-  .brand{flex-basis:100%}
-  .pill{margin-left:54px}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
-@keyframes beamFlow{to{stroke-dashoffset:-32}}
-@keyframes flashPulse{0%,100%{opacity:.35}50%{opacity:1}}
-.light-path{stroke:#ffd36f;stroke-width:2.5;stroke-dasharray:8 7;fill:none;animation:beamFlow 1s linear infinite;filter:drop-shadow(0 0 4px #ffc45c)}
-.light-ray{stroke:#ffe2a0;stroke-width:1.5;stroke-dasharray:5 8;fill:none;animation:beamFlow 1.5s linear infinite}
-.flash-glow{animation:flashPulse 1.2s ease-in-out infinite}
-.flash-mode{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.flash-mode button{border:1px solid var(--line);background:#121922;color:var(--muted);padding:10px;border-radius:10px;font-size:12px}
-.flash-mode button.active{border-color:#a9792d;background:#3b3020;color:#ffd47b}
-@media(max-width:380px){.flash-mode{grid-template-columns:1fr}}
+:root{color-scheme:dark;--bg:#101214;--panel:#191d20;--panel2:#202529;--line:#30383d;--text:#edf0ed;--muted:#9ba6a5;--accent:#d5e0a2;--danger:#ef9b91;--radius:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Noto Sans KR",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.wrap{max-width:1440px;margin:auto;padding:24px clamp(14px,3vw,38px) 48px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px}
+.eyebrow{font-size:11px;letter-spacing:.18em;color:var(--accent);font-weight:800}
+h1{font-size:clamp(28px,5vw,44px);letter-spacing:-.05em;margin:4px 0 0}
+.sub{color:var(--muted);margin:5px 0 0;font-size:13px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--muted);font-size:12px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0}
+.panel h2{font-size:16px;margin:0 0 14px;letter-spacing:-.02em}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.section-head h2{margin:0}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field.full{grid-column:1/-1}
+label{font-size:12px;color:var(--muted);font-weight:650}
+input,select,textarea{width:100%;min-width:0;background:#111518;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px 12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+textarea{min-height:76px;resize:vertical}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:10px 13px;font-weight:700}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#151914}
+.btn.ghost{background:transparent}.btn.danger{color:var(--danger)}
+.btn:active{transform:translateY(1px)}
+.hint{font-size:11px;color:var(--muted);margin-top:5px}
+.film-card{display:grid;gap:12px}
+.roll-progress{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:14px}
+.progress{height:5px;background:#30383d;border-radius:9px;overflow:hidden;margin-top:7px}
+.progress>i{display:block;height:100%;background:var(--accent);width:0}
+.main{display:grid;gap:18px}
+.add-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.add-grid .wide{grid-column:span 2}
+.flash-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px;background:#121619;border:1px solid var(--line);border-radius:12px;margin:13px 0}
+.flash-row label{display:flex;align-items:center;gap:7px;color:var(--text)}
+.flash-row input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+.flash-row .field{min-width:130px;flex:1}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:980px;font-size:12px}
+th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:#202529;color:var(--muted);font-weight:700;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+td.subject{white-space:normal;min-width:140px}
+.empty{text-align:center;color:var(--muted);padding:34px}
+.actions{display:flex;gap:6px}
+.actions button{padding:6px 8px;font-size:11px}
+.footer-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.export-panel{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.export-panel p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--accent);color:#111;padding:10px 16px;border-radius:99px;font-weight:750;font-size:13px;opacity:0;pointer-events:none;transition:.2s}
+.toast.show{opacity:1}
+.small-note{font-size:11px;color:var(--muted);line-height:1.6}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.film-card .field-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wrap{padding:17px 12px 34px}header{align-items:flex-start;flex-direction:column}.pill{font-size:11px}.panel{padding:14px}.add-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.add-grid .wide{grid-column:span 2}.field-grid{gap:10px}.footer-actions .btn{flex:1}.export-panel{align-items:flex-start;flex-direction:column}.export-panel .footer-actions{width:100%}.export-panel .btn{flex:1}}
+@media(max-width:360px){.field-grid,.add-grid{grid-template-columns:1fr}.add-grid .wide{grid-column:auto}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="top">
- <div class="brand"><div class="logo">F</div><div><div class="eyebrow">FILM & DIGITAL PHOTOGRAPHY TOOL</div><h1>FLASH LAB</h1><div class="sub">FIELD FLASH SIMULATOR · v1.3</div></div></div>
- <span class="pill">LOCAL MODE · OFFLINE READY</span>
+<header>
+ <div><div class="eyebrow">ANALOG PHOTOGRAPHY / FIELD NOTES</div><h1>ROLLI LOG<span style="color:var(--accent)">.</span></h1><p class="sub">Rollei 35S 촬영 기록 · 한 롤, 한 컷씩 기록</p></div>
+ <div class="pill">LOCAL ONLY · 브라우저 자동 저장</div>
 </header>
-<section class="hero"><div><h2>빛을 계산하고,<br>그림자를 미리 읽다.</h2><p>카메라별 노출 특성과 플래시 동조 조건을 구분해 현장 세팅을 점검합니다.</p></div></section>
+
 <div class="layout">
- <main class="stack">
-  <section class="card">
-   <h3><span class="num">00</span> 카메라 시스템</h3>
-   <div class="field"><label>사용 카메라</label><select id="camera"><option value="rollei">Rollei 35S · 필름</option><option value="leica">Leica Q (Typ 116) · 디지털</option></select></div>
-   <div id="cameraSpecs" class="specgrid" style="margin-top:12px"></div>
-   <div id="cropWrap" class="field hidden" style="margin-top:12px"><label>디지털 프레임 셀렉터</label><div class="seg" id="cropSeg"><button data-v="28" class="active">28mm · 원본</button><button data-v="35">35mm 크롭</button><button data-v="50">50mm 크롭</button></div><div class="hint" id="cropInfo">28mm 원본 화각 · 약 24.2MP</div></div>
-  </section>
-  <section class="card">
-   <h3><span class="num">01</span> 촬영 환경</h3>
-   <div class="grid2">
-    <div class="field"><label>피사체 종류</label><select id="subject"><option>인물</option><option>무광 사물</option><option>금속·유리 반사체</option></select></div>
-    <div class="field"><label>날씨 / 시간</label><select id="weather"><option>해질녘·야간</option><option>맑은 낮</option><option>흐린 낮</option><option>그늘</option><option>실내 조명</option></select></div>
-    <div class="field"><label>배경 밝기</label><select id="background"><option>어두움</option><option>보통</option><option>밝음</option></select></div>
-    <div class="field"><label>광원 크기</label><select id="source"><option value="1">직광 헤드 (작은 광원)</option><option value="0.8">디퓨저 사용 · 참고값</option><option value="0.65">큰 확산면 / 바운스 · 참고값</option></select></div>
-   </div>
-   <div class="note" style="margin-top:13px" id="weatherNote">야간에는 플래시가 피사체의 주광이 되기 쉽습니다. 배경은 별도로 주변광 노출을 확보해야 합니다.</div>
-  </section>
-  <section class="card">
-   <h3><span class="num">02</span> 플래시 위치와 방향</h3>
-   <div class="field"><label>플래시 장착 방식</label><div class="flash-mode" id="flashMountMode"><button type="button" data-mode="hotshoe" class="active">카메라 핫슈 장착</button><button type="button" data-mode="offcamera">분리형 · 오프카메라</button></div></div>
-    <div class="field hidden" id="offCameraPosition" style="margin-top:12px"><label>카메라 기준 플래시 배치</label><select id="offCameraSide"><option value="left">카메라 왼쪽</option><option value="right">카메라 오른쪽</option><option value="high">카메라 위쪽</option><option value="back">피사체 뒤쪽 · 역광</option></select></div>
-    <div class="hint" id="flashMountHint" style="margin:8px 0 12px">핫슈 장착: 카메라 위 정면광 기준입니다.</div>
-    <div class="field"><label>카메라 기준 플래시 방향</label><div class="seg" id="angleSeg"><button data-v="0" class="active">정면</button><button data-v="45">좌측 45°</button><button data-v="-45">우측 45°</button><button data-v="90">좌측 90°</button><button data-v="-90">우측 90°</button></div></div>
-   <div class="grid2" style="margin-top:13px">
-    <div class="field"><label>플래시 높이</label><select id="height"><option>카메라 위</option><option>눈높이</option><option>높은 위치</option><option>낮은 위치</option></select></div>
-    <div class="field"><label>플래시와 피사체 거리</label><select id="distancePreset"><option value="">직접 설정</option><option value="0.5">근접 인물 · 0.5m</option><option value="1">인물 상반신 · 1m</option><option value="1.5">전신·사물 · 1.5m</option><option value="2">사물·환경 · 2m</option></select></div>
-   </div>
-   <div class="rangehead" style="margin-top:14px"><label for="distance">실제 플래시-피사체 거리</label><span class="value" id="distanceVal">1.0 m</span></div>
-   <input class="range" id="distance" type="range" min=".3" max="5" step=".1" value="1">
-   <div class="hint">카메라와 피사체 거리가 아니라 플래시 헤드에서 피사체까지의 거리입니다.</div>
-   <div class="visual" style="margin-top:13px">
-    <svg id="scene" viewBox="0 0 440 285" role="img" aria-label="카메라와 플래시 광선 경로 시각화">
-      <defs><radialGradient id="beam"><stop stop-color="#ffd36f" stop-opacity=".42"/><stop offset="1" stop-color="#ffc75b" stop-opacity="0"/></radialGradient></defs>
-      <rect x="1" y="1" width="438" height="283" rx="10" fill="#121b25" stroke="#344252"/>
-      <path d="M0 245H440" stroke="#526273" stroke-width="2"/>
-      <path id="shadow" d="M220 240 L285 245 L260 250Z" fill="#64748b" opacity=".62"/>
-      <circle cx="220" cy="112" r="29" fill="#d7a77b" stroke="#f0c8a3" stroke-width="2"/>
-      <path d="M190 148 Q220 130 250 148 L264 226 Q220 244 176 226Z" fill="#6e879f" stroke="#a8bfd4" stroke-width="2"/>
-      <path d="M190 162L158 213 M250 162L282 213" stroke="#a8bfd4" stroke-width="13" stroke-linecap="round"/>
-      <path d="M197 225L190 244 M243 225L250 244" stroke="#a8bfd4" stroke-width="14" stroke-linecap="round"/>
-      <g id="cameraIcon" transform="translate(220 220)"><rect x="-21" y="-13" width="42" height="24" rx="5" fill="#263b50" stroke="#9ccaff" stroke-width="1.5"/><circle cx="0" cy="-1" r="8" fill="#101820" stroke="#9ccaff" stroke-width="2"/></g>
-      <path id="beamShape" d="M70 70 L190 100 L240 155Z" fill="url(#beam)"/>
-      <path id="lightPath" class="light-path" d="M70 70 L220 145"/>
-      <path id="lightRay1" class="light-ray" d="M70 70 L190 100"/>
-      <path id="lightRay2" class="light-ray" d="M70 70 L240 155"/>
-      <circle id="flashGlow" class="flash-glow" cx="70" cy="70" r="25" fill="#ffc85b" opacity=".25"/>
-      <g id="flashIcon" transform="translate(70 70)"><rect x="-17" y="-12" width="34" height="24" rx="5" fill="#f5b942" stroke="#ffe1a0" stroke-width="1.5"/><path d="M-6 -7L2 -7L-2 1L7 1L-6 9L-2 2L-9 2Z" fill="#252016"/></g>
-      <text id="flashLabel" x="70" y="43" fill="#f5c86a" font-size="11" text-anchor="middle">FLASH</text>
-      <text x="220" y="276" fill="#9aa8b8" font-size="9" text-anchor="middle">빛의 진행과 그림자는 조건에 따른 개략 시각화</text>
-    </svg>
-    <div class="legend"><span><i class="dot" style="background:#f5b942"></i>플래시 광선</span><span><i class="dot" style="background:#64748b"></i>그림자 예상</span></div><div class="visualnote" id="angleNote">정면광: 그림자가 피사체 뒤쪽에 형성되고 비교적 평면적인 표현이 됩니다.</div>
-   </div>
-  </section>
-  <section class="card" id="flashCard">
-   <h3><span class="num">03</span> 플래시 출력</h3>
-   <div class="field"><label>Q20III 수동 출력 단계</label><div class="seg" id="powerSeg"><button data-v="1/1">1/1</button><button data-v="1/2">1/2</button><button data-v="1/4" class="active">1/4</button><button data-v="1/8">1/8</button><button data-v="1/16">1/16</button><button data-v="1/32">1/32</button><button data-v="1/64">1/64</button></div></div>
-   <div class="rangehead" style="margin-top:15px"><label>계산에 사용할 가이드 넘버 (ISO 100)</label><span class="value"><span id="gnVal">20</span></span></div>
-   <input class="range" id="gn" type="range" min="5" max="30" step=".5" value="20">
-   <div class="hint">Q20III의 GN 20을 초기 참고값으로 사용합니다. 실제 광량은 조사각·출력·측정 조건에 따라 달라질 수 있습니다.</div>
-   <div class="field" style="margin-top:12px"><label>플래시 사용 방식</label><select id="flashUse"><option value="on">Q20III 수동 플래시 사용</option><option value="off">플래시 사용 안 함 · 주변광만</option></select></div>
-  </section>
-  <section class="card">
-   <h3><span class="num">04</span> 카메라 노출</h3>
-   <div class="grid2">
-    <div class="field"><label id="isoLabel">필름 / ISO</label><select id="iso"><option value="50" selected>CineStill 50D · ISO 50</option><option value="80">ISO 80</option><option value="100">ISO 100</option><option value="200">ISO 200</option><option value="400">ISO 400</option></select></div>
-    <div class="field"><label>셔터스피드</label><select id="shutter"><option value="30">1/30초</option><option value="60">1/60초</option><option value="125" selected>1/125초</option><option value="250">1/250초</option><option value="500">1/500초</option></select></div>
-   </div>
-   <div class="field" style="margin-top:14px"><label>조리개</label><div class="seg" id="apertureSeg"><button data-v="2.8">f/2.8</button><button data-v="4">f/4</button><button data-v="5.6">f/5.6</button><button data-v="8" class="active">f/8</button><button data-v="11">f/11</button><button data-v="16">f/16</button></div></div>
-   <div id="leicaControls" class="hidden">
-    <div class="grid2" style="margin-top:14px">
-     <div class="field"><label>노출 모드</label><select id="exposureMode"><option value="M">M · 수동</option><option value="A">A · 조리개 우선</option><option value="S">S · 셔터 우선</option><option value="P">P · 프로그램 참고</option></select></div>
-     <div class="field"><label>측광 방식</label><select id="metering"><option>다중 측광</option><option>중앙 중점</option><option>스팟 측광</option></select></div>
-     <div class="field"><label>초점 모드</label><select id="focusMode"><option>AF-S</option><option>AF-C</option><option>MF</option></select></div>
-     <div class="field"><label>초점 거리 설정</label><select id="focusRange"><option value="normal">일반 · 최소 30cm</option><option value="macro">매크로 · 최소 17cm</option></select></div>
-     <div class="field"><label>노출 보정</label><select id="compensation"><option value="-3">-3 EV</option><option value="-2">-2 EV</option><option value="-1">-1 EV</option><option value="0" selected>0 EV</option><option value="1">+1 EV</option><option value="2">+2 EV</option><option value="3">+3 EV</option></select></div>
-     <div class="field"><label>파일 형식</label><select id="fileFormat"><option>DNG + JPEG</option><option>DNG</option><option>JPEG</option></select></div>
-     <div class="field"><label>화이트 밸런스</label><select id="whiteBalance"><option>자동</option><option>태양광</option><option>흐림</option><option>그늘</option><option>할로겐</option><option>플래시</option><option>수동 색온도</option></select></div>
-     <div class="field"><label>손떨림 보정</label><select id="ois"><option value="on">광학식 손떨림 보정 ON</option><option value="off">OFF</option></select></div>
-    </div>
-    <div class="note" style="margin-top:12px">Leica Q1의 AF-S / AF-C / MF, 매크로 전환, 측광, 노출 보정, 화이트밸런스는 설정 기록과 촬영 판단을 위한 항목입니다. 이 웹앱이 실제 카메라의 AF·측광·노출 자동화를 제어하지는 않습니다.</div>
-   </div>
-   <div class="note" style="margin-top:13px" id="syncNote">플래시 노출은 주로 출력·거리·조리개·ISO의 영향을 받습니다. 셔터스피드는 동조 범위 안에서 주로 주변광과 배경 밝기를 바꿉니다.</div>
-  </section>
- </main>
- <aside class="stack">
-  <section class="card" id="resultSimulator">
-   <h3><span class="num">LIVE</span> 피사체 조명 결과 미리보기</h3>
-   <div class="visual">
-    <canvas id="portraitPreview" width="720" height="480" role="img" aria-label="플래시 위치에 따른 인물 조명과 그림자 예상 미리보기"></canvas>
-    <div class="visualnote">플래시 아이콘을 손가락이나 마우스로 끌어 위치를 바꿔보세요. 빛의 방향과 높이가 기존 설정에 반영됩니다.</div>
-   </div>
-   <div class="stats" style="margin-top:11px">
-    <div class="stat"><small>거리 감쇠</small><strong id="distanceLoss">0.0 EV</strong></div>
-    <div class="stat"><small>플래시 영향</small><strong id="flashImpact">주광</strong></div>
-    <div class="stat"><small>그림자 방향</small><strong id="shadowDirection">후방</strong></div>
-   </div>
-   <div class="note" id="previewExplanation" style="margin-top:11px">미리보기는 GN·거리·출력·주변광 조건을 이용한 교육용 2D 근사 표현입니다.</div>
-   <div class="hint">실제 피부·의상 반사율, 벽 반사, 광원의 크기와 배광은 완전히 재현하지 않습니다. 아래 그림은 촬영 결과의 픽셀 단위 예측 사진이 아닙니다.</div>
-  </section>
- <section class="card">
-   <h3><span class="num">LIVE</span> 현재 세팅 결과 <span id="cameraBadge" class="cameraBadge">Rollei 35S</span></h3>
-   <div class="stats"><div class="stat"><small>ISO 환산 GN</small><strong id="isoGn">14.1</strong></div><div class="stat"><small>적정 거리</small><strong id="maxDist">1.77m</strong></div><div class="stat"><small>노출 차이</small><strong id="ev">0.00 EV</strong></div></div>
-   <div style="margin-top:13px"><div class="readrow"><span>플래시 노출 판정</span><b id="verdict">계산 중</b></div><div class="meter"><i id="exposureMeter" style="width:50%"></i></div></div>
-   <div class="readrow" style="margin-top:12px"><span>권장 조리개</span><b id="recommended">f/8</b></div><div class="readrow"><span>현재 설정 요약</span><b id="summary">ISO 50 · 1/125 · f/8</b></div>
-   <div class="note" id="advice" style="margin-top:12px">설정을 변경하면 이곳에 현장 조정 방향이 표시됩니다.</div>
-  </section>
-  <section class="card"><h3><span class="num">FIELD</span> 현장 판단 가이드</h3><div class="readout" id="fieldGuide"><div class="readrow"><span>피사체</span><b>인물</b></div><div class="readrow"><span>그림자</span><b>방향광에 따라 변화</b></div><div class="readrow"><span>배경</span><b>주변광 영향</b></div></div><div class="note" style="margin-top:12px" id="subjectAdvice">인물은 얼굴의 하이라이트와 코·턱 아래 그림자를 확인하세요.</div></section>
-  <section class="card">
-   <h3><span class="num">SAVE</span> 촬영 기록</h3>
-   <div class="field"><label>피사체 / 메모</label><input id="memo" type="text" placeholder="예: 인물, 간판, 자동차..." maxlength="80"></div>
-   <div class="actions" style="margin-top:11px"><button class="primary" id="save">현재 세팅 저장</button><button class="secondary" id="clear">기록 전체 삭제</button></div>
-   <div class="hint">이 브라우저의 기기 내부 저장소에 기록됩니다. 서버로 전송되지 않습니다.</div>
-   <div class="tablewrap" style="margin-top:13px"><table><thead><tr><th>시간</th><th>카메라</th><th>피사체</th><th>거리</th><th>출력</th><th>ISO</th><th>셔터</th><th>조리개</th><th>EV</th><th></th></tr></thead><tbody id="records"><tr><td colspan="10" class="empty">저장된 기록이 없습니다.</td></tr></tbody></table></div>
-  </section>
-  <section class="card"><h3><span class="num">NOTE</span> 모델의 한계와 안전한 사용</h3>
-   <div class="note">이 도구는 GN과 거리 역제곱 법칙에 기반한 노출 참고 모델과 교육용 2D 조명 미리보기를 제공합니다. 실제 광학 시뮬레이션이나 사진 픽셀 예측 렌더링은 아닙니다. 반사율, 바운스 손실, 광량 분포, 주변광의 실제 EV, 렌즈·센서의 실제 결과를 완전히 재현하지 않습니다.</div>
-   <div class="note warning" id="safetyNote" style="margin-top:9px">Rollei 35S는 카메라의 플래시 동조 조건을 확인하세요. 필름 결과는 테스트 컷으로 검증하세요.</div>
-   <div class="hint" style="margin-top:10px">Leica Q (Typ 116)는 내장 플래시가 없으며 외장 플래시를 핫슈에 연결합니다. 제조사 사양상 플래시 동조는 최대 1/500초입니다. 전자셔터에서는 플래시 동조가 보장되지 않으므로 기계식 셔터를 기준으로 사용하세요.</div>
-  </section>
- </aside>
+<aside class="panel">
+ <div class="section-head"><h2>01 / 롤 정보</h2><button class="btn ghost" id="newRoll">새 롤</button></div>
+ <div class="film-card">
+  <div class="field"><label for="filmName">필름 제품명</label><input id="filmName" list="filmOptions" placeholder="예: Ilford Ortho Plus 80"><datalist id="filmOptions">
+   <option value="Ilford Ortho Plus 80"><option value="Kodak Tri-X 400"><option value="Kodak Portra 400"><option value="CineStill 50D"><option value="CineStill 400D"><option value="CineStill 800T"><option value="Rollei Retro 80S"><option value="Rollei RPX 100"><option value="Rollei RPX 400"><option value="ADOX HR-50"><option value="Ilford HP5 Plus 400"><option value="Fomapan 100 Classic">
+  </datalist></div>
+  <div class="field-grid">
+   <div class="field"><label for="filmIso">필름 ISO</label><input id="filmIso" type="number" min="1" value="80"></div>
+   <div class="field"><label for="rollLength">총 컷 수</label><select id="rollLength"><option>24</option><option selected>36</option><option>다른 수량</option></select></div>
+   <div class="field"><label for="camera">카메라</label><input id="camera" value="Rollei 35S"></div>
+   <div class="field"><label for="loadedDate">장착일</label><input id="loadedDate" type="date"></div>
+   <div class="field"><label for="devType">현상 방식</label><select id="devType"><option>미정</option><option>흑백 현상</option><option>C-41</option><option>E-6</option><option>기타</option></select></div>
+   <div class="field"><label for="labName">현상소</label><input id="labName" placeholder="현상소 이름"></div>
+  </div>
+  <div class="roll-progress"><span>기록 진행률</span><strong id="progressText">0 / 36컷</strong></div><div class="progress"><i id="progressBar"></i></div>
+  <p class="small-note">필름 정보는 현재 롤의 모든 컷 기록에 공통으로 적용됩니다. 필름 ISO와 실제 노출에 사용한 ISO(설정 감도)가 다르면 컷별 메모에 푸시/풀 정보를 남겨주세요.</p>
+ </div>
+</aside>
+
+<main class="main">
+<section class="panel">
+ <div class="section-head"><h2>02 / 컷 기록 입력</h2><span class="pill" id="editState">새 촬영 기록</span></div>
+ <form id="shotForm">
+ <div class="add-grid">
+  <div class="field"><label for="frame">컷 번호</label><input id="frame" type="number" min="1" value="1" required></div>
+  <div class="field"><label for="shotDate">촬영 날짜</label><input id="shotDate" type="date"></div>
+  <div class="field wide"><label for="subject">피사체 / 장소</label><input id="subject" placeholder="예: 성수동 골목, 단풍나무"></div>
+  <div class="field"><label for="aperture">조리개</label><select id="aperture"><option>f/2.8</option><option>f/4</option><option selected>f/5.6</option><option>f/8</option><option>f/11</option><option>f/16</option><option>f/22</option></select></div>
+  <div class="field"><label for="shutter">셔터스피드</label><select id="shutter"><option>1초</option><option>1/2</option><option>1/4</option><option>1/8</option><option>1/15</option><option selected>1/30</option><option>1/60</option><option>1/125</option><option>1/250</option><option>1/500</option></select></div>
+  <div class="field"><label for="focus">초점 거리 (m)</label><input id="focus" type="number" min="0.3" max="10" step="0.1" placeholder="예: 3.0"></div>
+  <div class="field"><label for="metering">노출 판단</label><select id="metering"><option>내장 노출계</option><option>외부 노출계</option><option>Sunny 16</option><option>경험 / 추정</option><option>기타</option></select></div>
+  <div class="field"><label for="light">촬영 환경</label><select id="light"><option>맑음 / 직사광</option><option>맑음 / 그늘</option><option>흐림</option><option>실내</option><option>야간</option><option>역광</option><option>혼합광</option></select></div>
+  <div class="field"><label for="weather">날씨 / 광원</label><input id="weather" placeholder="예: 창가 자연광"></div>
+  <div class="field"><label for="flashDistance">플래시-피사체 거리 (m)</label><input id="flashDistance" type="number" min="0.1" step="0.1" placeholder="예: 1.5"></div>
+  <div class="field"><label for="flashPosition">플래시 위치</label><select id="flashPosition"><option>핫슈 / 정면</option><option>카메라 좌측</option><option>카메라 우측</option><option>피사체 측면</option><option>피사체 후면</option><option>기타</option></select></div>
+ </div>
+ <div class="flash-row">
+  <label><input type="checkbox" id="flashUsed"> 플래시 사용</label>
+  <div class="field"><label for="flashPower">플래시 출력</label><select id="flashPower"><option>1/1</option><option>1/2</option><option>1/4</option><option>1/8</option><option>1/16</option><option>1/32</option><option selected>1/64</option></select></div>
+  <div class="field"><label for="flashModel">플래시 기종</label><input id="flashModel" value="LightPix Q20 III"></div>
+ </div>
+ <div class="field-grid">
+  <div class="field full"><label for="notes">촬영 메모</label><textarea id="notes" placeholder="구도, 측광 판단, 조명 방향, 촬영 당시 특이사항"></textarea></div>
+  <div class="field full"><label for="result">현상 후 결과 / 평가 (나중에 작성)</label><textarea id="result" placeholder="노출 적정 / 과다 / 부족, 초점, 흔들림, 색감 등"></textarea></div>
+ </div>
+ <div class="footer-actions"><button class="btn primary" type="submit" id="saveShot">컷 기록 저장</button><button class="btn" type="button" id="resetForm">입력 초기화</button></div>
+ </form>
+</section>
+
+<section class="panel">
+ <div class="section-head"><h2>03 / 촬영 기록표</h2><span class="pill" id="countPill">0 RECORDS</span></div>
+ <div class="table-wrap"><table><thead><tr>
+ <th>컷</th><th>날짜</th><th>피사체 / 장소</th><th>조리개</th><th>셔터</th><th>초점(m)</th><th>환경</th><th>플래시</th><th>출력</th><th>거리(m)</th><th>메모</th><th>관리</th>
+ </tr></thead><tbody id="recordsBody"><tr><td colspan="12" class="empty">아직 기록이 없습니다. 첫 촬영을 입력하세요.</td></tr></tbody></table></div>
+ <div class="footer-actions"><button class="btn" id="sortAsc">컷 번호순 정렬</button><button class="btn danger" id="clearRecords">현재 롤 기록 전체 삭제</button></div>
+</section>
+
+<section class="panel export-panel">
+ <div><h2 style="margin:0">04 / 노션으로 내보내기</h2><p>표를 복사해 Notion에 붙여넣거나 CSV 파일로 가져올 수 있습니다.</p></div>
+ <div class="footer-actions" style="margin:0"><button class="btn" id="copyTsv">노션 표 복사</button><button class="btn primary" id="downloadCsv">CSV 다운로드</button><button class="btn" id="downloadMd">Markdown 다운로드</button></div>
+ <p class="small-note" style="flex-basis:100%">※ 웹앱은 노션 계정에 직접 접속하거나 자동 업로드하지 않습니다. 복사 또는 파일 가져오기로 전달합니다.</p>
+</section>
+</main>
 </div>
-<div class="foot">FLASH LAB · Independent field tool · Settings and records remain in this browser</div>
 </div>
+<div class="toast" id="toast"></div>
 <script>
-(()=>{
 const $=id=>document.getElementById(id);
-const state={camera:'rollei',angle:0,power:'1/4',aperture:8,crop:28};
-const powers={'1/1':1,'1/2':.5,'1/4':.25,'1/8':.125,'1/16':.0625,'1/32':.03125,'1/64':.015625};
-const labels={0:'정면광: 그림자가 피사체 뒤쪽에 형성되고 비교적 평면적인 표현이 됩니다.',45:'좌측 45도: 왼쪽 면이 밝아지고 반대쪽에 입체적인 그림자가 생깁니다.','-45':'우측 45도: 오른쪽 면에 빛이 들어오고 반대쪽에 그림자가 생깁니다.',90:'측면광: 명암 대비와 질감이 강해지며 그림자가 길게 나타날 수 있습니다.','-90':'측면광: 반대쪽에서 빛이 들어와 표면 질감과 윤곽이 강조됩니다.'};
-const qApertures=[1.7,2,2.4,2.8,3.4,4,4.8,5.6,6.8,8,9.5,11,13,16];
-const qShutters=[-30,-15,-8,-4,-2,-1,30,60,125,250,500,1000,1250,1600,2000,2500,3200,4000,5000,6400,8000,10000,12500,16000];
-const filmProfiles=[{"id": "cinestill50d", "name": "CineStill 50D", "iso": 50, "type": "컬러 네거티브 · Daylight", "desc": "ISO 50의 낮은 감도와 풍부한 색 디테일. 햇살 좋은 낮 풍경에 특히 적합.", "use": "맑은 낮 · 풍경 · 세밀한 색 표현", "format": "35mm / 120"}, {"id": "cinestill400d", "name": "CineStill 400D", "iso": 400, "type": "컬러 네거티브 · Daylight", "desc": "ISO 400 데이라이트 밸런스. 낮과 흐린 날, 다양한 일상 촬영에 활용하기 쉬운 감도.", "use": "일상 · 인물 · 흐린 날", "format": "35mm / 120"}, {"id": "cinestill800t", "name": "CineStill 800T", "iso": 800, "type": "컬러 네거티브 · Tungsten", "desc": "ISO 800 텅스텐 밸런스. 야간 네온과 인공조명 장면에 적합하며 주광에서는 색온도 보정이 필요할 수 있음.", "use": "야간 · 네온 · 실내 인공조명", "format": "35mm / 120"}, {"id": "trix400", "name": "Kodak Tri-X 400", "iso": 400, "type": "흑백 네거티브", "desc": "거친 입자감과 깊은 콘트라스트가 특징인 상징적인 흑백 필름.", "use": "거리 · 다큐멘터리 · 저조도", "format": "35mm / 120"}, {"id": "hp5", "name": "Ilford HP5 Plus 400", "iso": 400, "type": "흑백 네거티브", "desc": "ISO 400 범용 흑백 필름. 넓은 노출 관용도와 유연한 현상 활용.", "use": "인물 · 거리 · 실내", "format": "35mm / 120"}, {"id": "orthoplus80", "name": "Ilford Ortho Plus 80", "iso": 80, "type": "흑백 네거티브 · Orthochromatic", "desc": "적색에 반응하지 않는 정색성 필름. 인물의 입술·피부톤은 어둡게, 푸른 하늘은 단단한 톤으로 표현.", "use": "정물 · 건축 · 풍경", "format": "35mm / 120"}, {"id": "retro80s", "name": "Rollei Retro 80S", "iso": 80, "type": "흑백 네거티브 · IR 확장 감응", "desc": "적외선 확장 감응 흑백. 720nm IR 필터와 함께 쓰면 잎은 밝게, 하늘은 어둡게 표현되는 IR 룩.", "use": "풍경 · 식물 · 적외선 촬영", "format": "35mm / 120"}, {"id": "rpx100", "name": "Rollei RPX 100", "iso": 100, "type": "흑백 네거티브", "desc": "ISO 100 범용 흑백 필름. 밝은 환경에서 세밀한 톤과 차분한 흑백 표현에 적합.", "use": "주광 · 풍경 · 정물", "format": "35mm / 120"}, {"id": "rpx400", "name": "Rollei RPX 400", "iso": 400, "type": "흑백 네거티브", "desc": "ISO 400 범용 흑백 필름. 일상과 낮은 조도에서 셔터 속도 확보에 유리.", "use": "거리 · 인물 · 흐린 날", "format": "35mm / 120"}, {"id": "portra400", "name": "Kodak Portra 400", "iso": 400, "type": "컬러 네거티브", "desc": "부드러운 피부톤과 넓은 관용도로 인물·웨딩·다큐멘터리에 널리 쓰임.", "use": "인물 · 웨딩 · 다큐멘터리", "format": "35mm / 120"}, {"id": "ektar100", "name": "Kodak Ektar 100", "iso": 100, "type": "컬러 네거티브", "desc": "ISO 100 저감도 컬러 네거티브. 선명한 색과 세밀한 디테일을 지향.", "use": "풍경 · 여행 · 정물", "format": "35mm / 120"}, {"id": "e100", "name": "Kodak Ektachrome E100", "iso": 100, "type": "컬러 리버설 · 슬라이드", "desc": "ISO 100 컬러 슬라이드 필름. 포지티브 결과를 얻으며 노출 정확도가 중요.", "use": "풍경 · 제품 · 노출 연습", "format": "35mm / 120"}, {"id": "adoxhr50", "name": "ADOX HR-50", "iso": 50, "type": "흑백 네거티브 · 고해상도 계열", "desc": "낮은 감도와 미세한 입자·세밀한 디테일을 지향하는 흑백 필름.", "use": "건축 · 정물 · 세밀한 풍경", "format": "35mm"}, {"id": "fomapan100", "name": "Foma Fomapan 100 Classic", "iso": 100, "type": "흑백 네거티브", "desc": "ISO 100 클래식 흑백 필름. 주광 촬영에 적합한 전통적인 흑백 톤.", "use": "주광 · 풍경 · 정물", "format": "35mm / 120"}, {"id": "delta3200", "name": "Ilford Delta 3200", "iso": 3200, "type": "흑백 네거티브 · 고감도", "desc": "저조도용 초고감도 흑백 필름. 입자감과 거친 분위기를 활용하는 야간 촬영에 적합.", "use": "야간 · 공연 · 실내", "format": "35mm / 120"}];
-let flashMount='hotshoe';
-function bindSeg(id,key,after){$(id).querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{$(id).querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');state[key]=key==='angle'?Number(b.dataset.v):key==='aperture'?Number(b.dataset.v):key==='crop'?Number(b.dataset.v):b.dataset.v;after();render()}))}
-bindSeg('angleSeg','angle',()=>{});bindSeg('powerSeg','power',()=>{});bindSeg('apertureSeg','aperture',()=>{});bindSeg('cropSeg','crop',()=>{});
-function setOptions(id,arr,selected,formatter){$(id).innerHTML=arr.map(v=>`<option value="${v}" ${v===selected?'selected':''}>${formatter(v)}</option>`).join('')}
-function initFilmLibrary(){
- const s=$('filmStock');s.innerHTML=filmProfiles.map(f=>`<option value="${f.id}">${f.name} · ISO ${f.iso}</option>`).join('');s.value='cinestill50d';updateFilmInfo();
+const KEY='rolli_log_records_v1', META='rolli_log_roll_v1';
+let records=[], editId=null;
+const fields=['frame','shotDate','subject','aperture','shutter','focus','metering','light','weather','flashUsed','flashPower','flashModel','flashDistance','flashPosition','notes','result'];
+const metaFields=['filmName','filmIso','rollLength','camera','loadedDate','devType','labName'];
+function today(){return new Date().toISOString().slice(0,10)}
+$('shotDate').value=today();$('loadedDate').value=today();
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1900)}
+function getMeta(){let o={};metaFields.forEach(k=>o[k]=$(k).value);return o}
+function saveAll(){localStorage.setItem(KEY,JSON.stringify(records));localStorage.setItem(META,JSON.stringify(getMeta()));render()}
+function loadAll(){try{records=JSON.parse(localStorage.getItem(KEY)||'[]')}catch{records=[]}try{let m=JSON.parse(localStorage.getItem(META)||'{}');metaFields.forEach(k=>{if(m[k]!==undefined)$(k).value=m[k]})}catch{}render()}
+function values(){let o={};fields.forEach(k=>o[k]=$(k).type==='checkbox'?$(k).checked:$(k).value);return o}
+function setForm(o){fields.forEach(k=>{if(o[k]!==undefined){if($(k).type==='checkbox')$(k).checked=!!o[k];else $(k).value=o[k]}})}
+function resetForm(){ $('shotForm').reset();$('shotDate').value=today();$('frame').value=nextFrame();$('flashPower').value='1/64';$('flashModel').value='LightPix Q20 III';editId=null;$('editState').textContent='새 촬영 기록';$('saveShot').textContent='컷 기록 저장'}
+function nextFrame(){let used=records.map(r=>Number(r.frame));for(let i=1;i<=Number($('rollLength').value||36);i++)if(!used.includes(i))return i;return Math.max(0,...used)+1}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){let body=$('recordsBody');$('countPill').textContent=records.length+' RECORDS';let total=Number($('rollLength').value)||36;$('progressText').textContent=records.length+' / '+total+'컷';$('progressBar').style.width=Math.min(100,records.length/total*100)+'%';
+ if(!records.length){body.innerHTML='<tr><td colspan="12" class="empty">아직 기록이 없습니다. 첫 촬영을 입력하세요.</td></tr>';return}
+ body.innerHTML=[...records].sort((a,b)=>Number(a.frame)-Number(b.frame)).map(r=>`<tr>
+ <td><b>${esc(r.frame)}</b></td><td>${esc(r.shotDate)}</td><td class="subject">${esc(r.subject)}</td><td>${esc(r.aperture)}</td><td>${esc(r.shutter)}</td><td>${esc(r.focus)}</td><td>${esc(r.light)}</td><td>${r.flashUsed?'사용':'미사용'}</td><td>${r.flashUsed?esc(r.flashPower):'—'}</td><td>${r.flashUsed?esc(r.flashDistance):'—'}</td><td title="${esc(r.notes)}">${esc((r.notes||r.result||'').slice(0,28))}</td><td><div class="actions"><button class="btn" onclick="editRecord('${r.id}')">수정</button><button class="btn danger" onclick="deleteRecord('${r.id}')">삭제</button></div></td>
+ </tr>`).join('');
 }
-function updateFilmInfo(){
- const f=filmProfiles.find(x=>x.id===$('filmStock').value);if(!f)return;
- $('filmInfo').innerHTML=`<b>${f.name}</b> · ISO ${f.iso}<br>${f.type} · ${f.format}<br>${f.desc}<br><span style="color:var(--accent)">추천:</span> ${f.use}`;
- if(state.camera==='rollei'){setOptions('iso',[25,32,50,64,80,100,125,160,200,250,320,400,500,800,1600,3200],f.iso,v=>v===f.iso?`${f.name} · ISO ${v}`:`ISO ${v}`);$('iso').value=String(f.iso);}
- render();
-}
-function setFlashMount(mode){
- flashMount=mode;
- $('flashMountMode').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
- $('offCameraPosition').classList.toggle('hidden',mode!=='offcamera');
- $('flashMountHint').textContent=mode==='hotshoe'?'핫슈 장착: 카메라 위 정면광 기준입니다.':'오프카메라: 플래시를 카메라에서 분리해 별도 위치에 배치한 상황입니다. 실제 무선 트리거·동조는 별도 확인이 필요합니다.';
- render();
-}
-function setupCamera(){
- const q=state.camera==='leica';
- $('cameraSpecs').innerHTML=q?[
- ['센서','36 × 24mm 풀프레임'],['유효 화소','24.2MP'],['렌즈','28mm f/1.7 ASPH.'],['ISO','100–50,000'],['셔터','기계식 30초–1/2,000초'],['플래시 동조','최대 1/500초'],['초점','AF-S / AF-C / MF'],['최단 초점','30cm · 매크로 17cm'],['보정','광학식 손떨림 보정']
- ].map(x=>`<div class="spec"><small>${x[0]}</small><b>${x[1]}</b></div>`).join(''):[
- ['카메라','Rollei 35S'],['매체','35mm 필름'],['노출','수동 조작'],['플래시','외장 플래시'],['초점','존 포커싱'],['노출 계산','GN 기반']
- ].map(x=>`<div class="spec"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('');
- $('cropWrap').classList.toggle('hidden',!q);$('leicaControls').classList.toggle('hidden',!q);$('filmCard').classList.toggle('hidden',q);
- $('cameraBadge').textContent=q?'Leica Q (Typ 116)':'Rollei 35S';
- $('isoLabel').textContent=q?'디지털 ISO 감도':'필름 / ISO';
- if(q){
-  setOptions('iso',[100,125,160,200,250,320,400,500,640,800,1000,1250,1600,2000,2500,3200,4000,5000,6400,8000,10000,12500,16000,20000,25000,32000,40000,50000],400,v=>'ISO '+v);
-  $('iso').value='400';
-  setOptions('shutter',qShutters,125,v=>v<0?`${Math.abs(v)}초`:`1/${Math.round(v)}초`);
-  $('shutter').value='125';
-  $('apertureSeg').innerHTML=qApertures.map(v=>`<button data-v="${v}" class="${v===8?'active':''}">f/${v}</button>`).join('');
-  // 조리개 버튼은 Leica Q의 1/3EV 클릭 스텝을 반영합니다.
-  state.aperture=8;bindSeg('apertureSeg','aperture',()=>{});
-  $('flashCard').querySelector('h3').innerHTML='<span class="num">03</span> 외장 플래시';
-  $('flashCard').querySelector('.field label').textContent='Q20III 수동 출력 단계';
-  $('cropInfo').textContent='28mm 원본 화각 · 약 24.2MP';
-  $('safetyNote').textContent='Q1 플래시 촬영은 기계식 셔터 기준으로 최대 1/500초 이내를 사용하세요. 1/500초보다 빠른 셔터 및 전자셔터에서는 플래시 노출이 보장되지 않습니다.';
-  $('syncNote').textContent='플래시 동조 최대 1/500초. 이 앱은 동조 제한을 경고하지만 카메라의 셔터 유형을 자동 판별하지 않습니다. 1/500초보다 빠른 값은 전자셔터 영역일 수 있으므로 플래시 촬영에서는 사용하지 마세요.';
- }else{
-  const ff=filmProfiles.find(f=>f.id===$('filmStock').value)||filmProfiles[0];setOptions('iso',[25,32,50,64,80,100,125,160,200,250,320,400,500,800,1600,3200],ff.iso,v=>v===ff.iso?`${ff.name} · ISO ${v}`:'ISO '+v);$('iso').value=String(ff.iso);
-  setOptions('shutter',[30,60,125,250,500],125,v=>`1/${v}초`);$('shutter').value='125';
-  $('apertureSeg').innerHTML=[2.8,4,5.6,8,11,16].map(v=>`<button data-v="${v}" class="${v===8?'active':''}">f/${v}</button>`).join('');
-  state.aperture=8;bindSeg('apertureSeg','aperture',()=>{});
-  $('flashCard').querySelector('h3').innerHTML='<span class="num">03</span> 플래시 출력';
-  $('safetyNote').textContent='Rollei 35S는 카메라의 플래시 동조 조건을 확인하세요. 필름 결과는 테스트 컷으로 검증하세요.';
-  $('syncNote').textContent='플래시 노출은 주로 출력·거리·조리개·ISO의 영향을 받습니다. 셔터스피드는 동조 범위 안에서 주로 주변광과 배경 밝기를 바꿉니다.';
- }
- render();
-}
-function calc(){
- const iso=Number($('iso').value),dist=Number($('distance').value),f=state.aperture,gn100=Number($('gn').value),power=powers[state.power],diff=Number($('source').value);
- const flashOn=$('flashUse').value==='on';
- const gn=flashOn?gn100*Math.sqrt(iso/100)*Math.sqrt(power)*diff:0;
- const ideal=flashOn?gn/f:0,ev=flashOn?2*Math.log2(Math.max(.0001,ideal/dist)):-99;
- return {iso,dist,f,gn100,power,diff,gn,ideal,ev,flashOn};
-}
-function render(){
- const c=calc(),angle=state.angle,weather=$('weather').value,bg=$('background').value,sub=$('subject').value,height=$('height').value,q=state.camera==='leica';
- $('distanceVal').textContent=c.dist.toFixed(1)+' m';$('gnVal').textContent=c.gn100.toFixed(1);
- $('isoGn').textContent=c.flashOn?c.gn.toFixed(1):'—';$('maxDist').textContent=c.flashOn?c.ideal.toFixed(2)+'m':'—';$('ev').textContent=c.flashOn?(c.ev>0?'+':'')+c.ev.toFixed(2)+' EV':'—';
- let verdict,cls;
- if(!c.flashOn){verdict='플래시 미사용';cls='warn'}else if(c.ev>.5){verdict='과다 노출 예상';cls='warn'}else if(c.ev<-.5){verdict='부족 노출 예상';cls='bad'}else{verdict='적정 범위';cls='ok'}
- $('verdict').textContent=verdict;$('verdict').className=cls;$('exposureMeter').style.width=c.flashOn?Math.max(3,Math.min(100,50+c.ev*18))+'%':'0%';
- $('recommended').textContent=c.flashOn?'f/'+(c.gn/c.dist).toFixed(1):'계산 불가';
- const shutter=Number($('shutter').value),shutterLabel=shutter<0?`${Math.abs(shutter)}초`:`1/${Math.round(shutter)}초`;
- $('summary').textContent=`ISO ${c.iso} · ${shutterLabel} · f/${c.f}`;
- let advice=!c.flashOn?'플래시를 사용하지 않는 설정입니다. 주변광 노출은 실제 노출계 또는 테스트 촬영으로 확인하세요.':c.ev>.5?'피사체에 플래시가 강하게 들어갈 수 있습니다. 출력을 낮추거나 거리를 늘리거나 조리개를 조여보세요.':c.ev<-.5?'플래시 광량이 부족할 수 있습니다. 출력을 높이거나 피사체에 가까이 이동하거나 조리개를 열어보세요.':'현재 거리와 조리개에서 이론상 적정 범위입니다. 실제 피사체 반사율을 보고 미세 조정하세요.';
- if(weather==='맑은 낮'||weather==='흐린 낮')advice+=' 낮에는 주변광이 강합니다. 플래시는 그림자 보정용으로 생각하고 동조 범위를 지키세요.';
- if(q&&shutter>500)advice+=' 주의: 선택한 셔터 속도는 Q1의 플래시 동조 한계(1/500초)를 초과합니다. 플래시 촬영은 기계식 셔터 1/500초 이하로 낮추세요.';
- if(q&&shutter>2000)advice+=' 1/2,500초 이상은 전자셔터 영역입니다. 플래시 사용을 전제로 계산하지 마세요.';
- $('advice').textContent=advice;
- const wnotes={'해질녘·야간':'야간에는 플래시가 피사체의 주광이 되기 쉽습니다. 셔터스피드와 조리개로 배경 주변광을 별도로 조절하세요.','맑은 낮':'강한 태양광은 플래시보다 훨씬 강할 수 있습니다. 플래시는 그림자 보정용(fill)으로 생각하고 동조 속도를 지키세요.','흐린 낮':'확산된 자연광으로 그림자가 부드럽습니다. 플래시는 명암을 보강하는 용도로 활용하세요.','그늘':'그늘은 주변광이 비교적 약하고 색이 차가워질 수 있습니다. 플래시가 주광 또는 보조광이 될 수 있습니다.','실내 조명':'실내 조명 색과 플래시의 색온도가 다를 수 있습니다. 혼합광으로 색이 달라질 수 있습니다.'};
- $('weatherNote').textContent=wnotes[weather];$('angleNote').textContent=(flashMount==='offcamera'?'오프카메라 광원으로 카메라와 분리된 방향에서 조사합니다. ':'')+labels[angle];
- $('subjectAdvice').textContent=sub==='인물'?'얼굴의 하이라이트, 코·턱 아래 그림자, 눈 밑 그림자를 확인하세요.':sub==='무광 사물'?'표면 질감과 빛을 받는 면, 그림자 면의 경계를 확인하세요.':'금속·유리 표면은 플래시가 렌즈 방향으로 반사되지 않도록 각도를 바꿔보세요.';
- let back=bg==='밝음'?'밝은 배경은 주변광이 남아 피사체와 배경이 함께 보일 수 있습니다.':bg==='보통'?'배경 노출은 셔터스피드와 조리개, 주변광에 영향을 받습니다.':'어두운 배경은 플래시가 닿지 않으면 검게 떨어질 수 있습니다.';
- let heightText=height==='높은 위치'?'위쪽 광원은 코·턱·사물 아래에 그림자를 만들 수 있습니다.':height==='낮은 위치'?'아래쪽 광원은 비현실적인 위쪽 그림자를 만들 수 있습니다.':'눈높이 또는 카메라 위 광원은 정면광에 가까운 느낌을 줍니다.';
- const extra=q?`<div class="readrow"><span>초점 설정</span><b>${$('focusMode').value} · ${$('focusRange').selectedOptions[0].text}</b></div><div class="readrow"><span>측광 / 노출 모드</span><b>${$('metering').value} · ${$('exposureMode').value}</b></div><div class="readrow"><span>노출 보정</span><b>${$('compensation').value} EV</b></div><div class="readrow"><span>프레임 셀렉터</span><b>${state.crop}mm</b></div>`:'';
- $('fieldGuide').innerHTML=`<div class="readrow"><span>카메라</span><b>${q?'Leica Q (Typ 116)':'Rollei 35S'}</b></div><div class="readrow"><span>피사체</span><b>${sub}</b></div><div class="readrow"><span>광원 방향</span><b>${angle===0?'정면':angle>0?'좌측':'우측'} ${Math.abs(angle)}°</b></div><div class="readrow"><span>높이</span><b>${height}</b></div><div class="readrow"><span>배경 예상</span><b>${bg}</b></div><div class="readrow"><span>배경 해석</span><b style="max-width:65%">${back}</b></div><div class="readrow"><span>높이 효과</span><b style="max-width:65%">${heightText}</b></div>${extra}`;
- drawScene(angle,height);
- drawPortraitPreview(c,angle,height,weather,bg,sub);
- if(q&&$('focusRange').value==='macro'&&c.dist<.17)$('subjectAdvice').textContent+=' 매크로 모드의 최소 초점 거리(약 17cm)보다 가까운 거리에서는 초점을 맞출 수 없습니다.';
- if(q&&$('focusRange').value==='normal'&&c.dist<.30)$('subjectAdvice').textContent+=' 일반 모드의 최소 초점 거리(약 30cm)보다 가까운 거리에서는 초점을 맞출 수 없습니다.';
- // 카메라의 노출 보정·측광은 플래시 GN 산식과 별개이므로 GN 판정에 임의로 합산하지 않습니다.
-}
-function drawScene(angle,height){
- const rad=angle*Math.PI/180;let fx=220-Math.sin(rad)*150,fy=height==='낮은 위치'?225:height==='높은 위치'?18:height==='눈높이'?88:65;
- if(flashMount==='hotshoe'){fx=220;fy=65;}else{
-  const side=$('offCameraSide').value;
-  if(side==='left'){fx=48;fy=height==='높은 위치'?22:78;}
-  if(side==='right'){fx=392;fy=height==='높은 위치'?22:78;}
-  if(side==='high'){fx=220;fy=18;}
-  if(side==='back'){fx=365;fy=112;}
- }
- $('flashIcon').setAttribute('transform',`translate(${fx} ${fy})`);
- $('flashLabel').setAttribute('x',fx);$('flashLabel').setAttribute('y',fy-20);
- $('flashGlow').setAttribute('cx',fx);$('flashGlow').setAttribute('cy',fy);
- $('beamShape').setAttribute('d',`M${fx} ${fy} L185 100 L255 175Z`);
- $('lightPath').setAttribute('d',`M${fx} ${fy} L220 145`);
- $('lightRay1').setAttribute('d',`M${fx} ${fy} L185 100`);
- $('lightRay2').setAttribute('d',`M${fx} ${fy} L255 175`);
- let sx=220+Math.sin(rad)*75;
- if(flashMount==='offcamera'&&$('offCameraSide').value==='left')sx=285;
- if(flashMount==='offcamera'&&$('offCameraSide').value==='right')sx=155;
- if(flashMount==='offcamera'&&$('offCameraSide').value==='back')sx=220;
- const sy=height==='낮은 위치'?235:height==='높은 위치'?265:245;
- $('shadow').setAttribute('d',`M220 239 L${sx} ${sy} L${sx+30} ${sy+5}Z`);
-}
-
-// 교육용 2D 피사체 조명 미리보기: 광량 계산과 명암 렌더링을 분리한 근사 모델입니다.
-let previewDrag=false;
-function drawPortraitPreview(c,angle,height,weather,bg,subject){
- const canvas=$('portraitPreview'); if(!canvas) return;
- const ctx=canvas.getContext('2d'), W=canvas.width,H=canvas.height;
- const ambientMap={'해질녘·야간':0.10,'맑은 낮':0.88,'흐린 낮':0.58,'그늘':0.38,'실내 조명':0.30};
- const bgMap={'어두움':0.10,'보통':0.38,'밝음':0.78};
- const ambient=Math.min(1,ambientMap[weather]??.3);
- const bgLevel=bgMap[bg]??.38;
- const side=Math.max(-1,Math.min(1,Math.sin(angle*Math.PI/180)));
- const sourceX=360-side*245;
- const sourceY=height==='높은 위치'?45:height==='낮은 위치'?390:height==='눈높이'?180:115;
- const distanceFactor=1/Math.max(.09,c.dist*c.dist);
- const flashLevel=c.flashOn?Math.min(1.35,Math.sqrt(Math.max(0,distanceFactor))*Math.sqrt(c.power)*Math.sqrt(c.iso/100)*(c.gn100/20)*c.diff):0;
- const mix=Math.max(0,Math.min(1,flashLevel/(flashLevel+ambient*1.5+.08)));
- const bgLum=Math.max(.035,Math.min(.9,bgLevel*(.25+ambient*.75)));
- const bgGrad=ctx.createLinearGradient(0,0,0,H);
- bgGrad.addColorStop(0,`rgb(${Math.round(17+bgLum*55)},${Math.round(25+bgLum*58)},${Math.round(37+bgLum*68)})`);
- bgGrad.addColorStop(1,`rgb(${Math.round(8+bgLum*28)},${Math.round(13+bgLum*32)},${Math.round(20+bgLum*38)})`);
- ctx.clearRect(0,0,W,H);ctx.fillStyle=bgGrad;ctx.fillRect(0,0,W,H);
- // 배경에 플래시가 직접 닿는 정도를 거리와 출력의 근사치로 표현
- if(c.flashOn){
-  const glow=ctx.createRadialGradient(sourceX,sourceY,8,360,245,390);
-  glow.addColorStop(0,`rgba(255,195,105,${Math.min(.28,flashLevel*.12)})`);glow.addColorStop(1,'rgba(255,195,105,0)');
-  ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
- }
- // 인물 뒤 그림자: 광원 반대 방향으로 이동
- const shadowX=360+side*88+(height==='낮은 위치'?-12:height==='높은 위치'?18:0);
- ctx.save();ctx.translate(shadowX,390);ctx.scale(1.0,.42);
- ctx.fillStyle=`rgba(0,0,0,${.2+mix*.28})`;ctx.beginPath();ctx.ellipse(0,0,105,38,0,0,Math.PI*2);ctx.fill();ctx.restore();
- // 몸통
- const shirt=ctx.createLinearGradient(240,0,500,0);
- shirt.addColorStop(0,'#24384b');shirt.addColorStop(.5,'#668098');shirt.addColorStop(1,'#1d2b3b');
- ctx.fillStyle=shirt;ctx.beginPath();ctx.moveTo(245,470);ctx.quadraticCurveTo(235,340,260,280);ctx.quadraticCurveTo(360,235,460,280);ctx.quadraticCurveTo(485,340,475,470);ctx.closePath();ctx.fill();
- // 목과 얼굴
- ctx.fillStyle='#b98262';ctx.fillRect(330,245,60,62);
- const face=ctx.createRadialGradient(360-side*42-(sourceX<360?-20:20),190,10,360,195,105);
- const warm=Math.round(115+mix*35);
- face.addColorStop(0,`rgb(${Math.min(255,warm+65)},${Math.min(220,warm+18)},${Math.min(190,warm-5)})`);
- face.addColorStop(.62,'#b98262');face.addColorStop(1,'#49362f');
- ctx.fillStyle=face;ctx.beginPath();ctx.ellipse(360,190,78,105,0,0,Math.PI*2);ctx.fill();
- // 머리카락
- ctx.fillStyle='#20232a';ctx.beginPath();ctx.ellipse(360,112,79,42,0,0,Math.PI*2);ctx.fill();
- ctx.fillRect(282,110,18,72);ctx.fillRect(420,110,18,72);
- // 얼굴 음영 경계: 광원 반대편에 부드러운 그림자 면
- const shadeX=side>=0?405:315;
- const shade=ctx.createLinearGradient(shadeX-25,0,shadeX+55,0);
- shade.addColorStop(0,'rgba(20,18,20,0)');shade.addColorStop(1,`rgba(15,17,23,${.16+mix*.48})`);
- ctx.fillStyle=shade;ctx.beginPath();ctx.ellipse(360,190,78,105,0,0,Math.PI*2);ctx.fill();
- // 얼굴의 간단한 특징
- ctx.strokeStyle='rgba(42,30,28,.8)';ctx.lineWidth=4;ctx.lineCap='round';
- ctx.beginPath();ctx.moveTo(325,180);ctx.lineTo(343,180);ctx.moveTo(378,180);ctx.lineTo(395,180);ctx.stroke();
- ctx.beginPath();ctx.moveTo(360,185);ctx.lineTo(352,218);ctx.lineTo(365,221);ctx.stroke();
- ctx.beginPath();ctx.moveTo(345,245);ctx.quadraticCurveTo(360,252,376,244);ctx.stroke();
- // 광원 위치와 조사 경로 표시
- if(c.flashOn){
-  ctx.save();ctx.setLineDash([10,9]);ctx.strokeStyle='rgba(255,211,111,.85)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(sourceX,sourceY);ctx.lineTo(360,192);ctx.stroke();ctx.restore();
-  ctx.shadowColor='#ffc85b';ctx.shadowBlur=24;ctx.fillStyle='#f5b942';ctx.fillRect(sourceX-18,sourceY-13,36,26);ctx.shadowBlur=0;
-  ctx.fillStyle='#241d12';ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText('F',sourceX,sourceY+5);
- }
- ctx.fillStyle='rgba(238,244,250,.82)';ctx.font='15px system-ui';ctx.textAlign='left';
- ctx.fillText(subject==='인물'?'PORTRAIT LIGHT PREVIEW':'OBJECT LIGHT PREVIEW',22,30);
- ctx.fillStyle='rgba(238,244,250,.62)';ctx.font='12px system-ui';ctx.fillText(`FLASH ${c.flashOn?'ON':'OFF'}  ·  ISO ${c.iso}  ·  f/${c.f}`,22,52);
- const loss=c.flashOn?2*Math.log2(Math.max(.01,c.dist)):0;
- $('distanceLoss').textContent=c.flashOn?(loss>0?'+':'')+loss.toFixed(2)+' EV':'—';
- $('flashImpact').textContent=!c.flashOn?'주변광만':mix>.68?'주광':mix>.32?'혼합광':'보조광';
- $('shadowDirection').textContent=side>.25?'오른쪽':side<-.25?'왼쪽':height==='높은 위치'?'아래쪽':'후방';
- $('previewExplanation').textContent=!c.flashOn
-  ?'플래시를 끈 상태입니다. 주변광과 배경 밝기 설정을 바탕으로 한 저조도/고조도 예시입니다.'
-  :`이론상 거리 변화에 따른 광량은 1m 기준 ${loss>0?loss.toFixed(2)+'EV 감소':Math.abs(loss).toFixed(2)+'EV 증가'}입니다. 현재 모델에서는 ${$('flashImpact').textContent} 성격으로 표현합니다. 실제 노출 판정은 위 GN 계산 결과를 함께 확인하세요.`;
-}
-function previewPoint(ev){
- const canvas=$('portraitPreview'),r=canvas.getBoundingClientRect();
- const x=(ev.clientX-r.left)/r.width*720,y=(ev.clientY-r.top)/r.height*480;
- return {x,y};
-}
-$('portraitPreview').addEventListener('pointerdown',ev=>{
- previewDrag=true;$('portraitPreview').setPointerCapture(ev.pointerId);
- const p=previewPoint(ev);applyPreviewPosition(p);
-});
-$('portraitPreview').addEventListener('pointermove',ev=>{
- if(!previewDrag)return;applyPreviewPosition(previewPoint(ev));
-});
-$('portraitPreview').addEventListener('pointerup',()=>previewDrag=false);
-$('portraitPreview').addEventListener('pointercancel',()=>previewDrag=false);
-function applyPreviewPosition(p){
- const dx=p.x-360,dy=p.y-190;
- let angle=Math.round(Math.asin(Math.max(-.98,Math.min(.98,-dx/245)))*180/Math.PI);
- angle=Math.max(-90,Math.min(90,angle));
- state.angle=angle;
- $('angleSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('active',Number(b.dataset.v)===angle));
- if(flashMount==='hotshoe')setFlashMount('offcamera');
- $('offCameraSide').value=dx< -35?'right':dx>35?'left':'high';
- $('height').value=dy< -65?'높은 위치':dy>75?'낮은 위치':'눈높이';
- render();
-}
-
-function cropUpdate(){
- const data={28:['28mm 원본 화각 · 약 24.2MP',24.2],35:['35mm 환산 크롭 · 약 15MP',15],50:['50mm 환산 크롭 · 약 8MP',8]};
- $('cropInfo').textContent=data[state.crop][0];
-}
-const KEY='flashlab_records_v1';
-function records(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
-function saveRecords(a){localStorage.setItem(KEY,JSON.stringify(a))}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function drawRecords(){
- const list=records();$('records').innerHTML=list.length?list.map((r,i)=>`<tr><td>${escapeHtml(r.time)}</td><td>${escapeHtml(r.camera||'Rollei 35S')}</td><td>${escapeHtml(r.memo||r.subject)}</td><td>${r.distance}m</td><td>${escapeHtml(r.power)}</td><td>${r.iso}</td><td>${escapeHtml(r.shutterLabel||r.shutter)}</td><td>f/${r.aperture}</td><td>${escapeHtml(r.ev)}EV</td><td><button class="secondary smallbtn" data-del="${i}">삭제</button></td></tr>`).join(''):'<tr><td colspan="10" class="empty">저장된 기록이 없습니다.</td></tr>';
- $('records').querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{const a=records();a.splice(Number(b.dataset.del),1);saveRecords(a);drawRecords()}));
-}
-$('save').addEventListener('click',()=>{
- const c=calc(),a=records(),q=state.camera==='leica',sv=Number($('shutter').value);
- const shutterLabel=sv<0?`${Math.abs(sv)}초`:`1/${Math.round(sv)}초`;
- a.unshift({time:new Date().toLocaleString('ko-KR',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}),camera:q?'Leica Q (Typ 116)':'Rollei 35S',memo:$('memo').value.trim(),subject:$('subject').value,distance:c.dist.toFixed(1),power:$('flashUse').value==='off'?'OFF':state.power,aperture:c.f,ev:c.flashOn?(c.ev>0?'+':'')+c.ev.toFixed(2):'N/A',angle:state.angle,weather:$('weather').value,iso:c.iso,shutter:sv,shutterLabel,focus:q?$('focusMode').value:'존 포커싱',crop:q?state.crop:null,exposureMode:q?$('exposureMode').value:null,film:q?null:$('filmStock').value,flashMount,flashPosition:flashMount==='offcamera'?$('offCameraSide').value:'hotshoe'});
- saveRecords(a.slice(0,200));$('memo').value='';drawRecords();
-});
-$('clear').addEventListener('click',()=>{if(confirm('저장된 촬영 기록을 모두 삭제할까요?')){localStorage.removeItem(KEY);drawRecords()}});
-['subject','weather','background','source','height','distance','distancePreset','gn','iso','shutter','flashUse','exposureMode','metering','focusMode','focusRange','compensation','fileFormat','whiteBalance','ois'].forEach(id=>$(id).addEventListener('input',()=>{
- if(id==='distancePreset'&&$('distancePreset').value)$('distance').value=$('distancePreset').value;
- if(id==='gn')$('gnVal').textContent=Number($('gn').value).toFixed(1);
- render();
-}));
-$('camera').addEventListener('change',()=>{state.camera=$('camera').value;setupCamera()});
-$('cropSeg').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{state.crop=Number(b.dataset.v);$('cropSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));cropUpdate();render()}));
-$('filmStock').addEventListener('change',updateFilmInfo);
-$('flashMountMode').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>setFlashMount(b.dataset.mode)));
-$('offCameraSide').addEventListener('change',render);
-initFilmLibrary();setupCamera();drawRecords();
-})();
+window.editRecord=id=>{let r=records.find(x=>x.id===id);if(!r)return;setForm(r);editId=id;$('editState').textContent='기록 수정 중';$('saveShot').textContent='수정 내용 저장';$('shotForm').scrollIntoView({behavior:'smooth',block:'start'})};
+window.deleteRecord=id=>{if(!confirm('이 컷 기록을 삭제할까요?'))return;records=records.filter(r=>r.id!==id);saveAll();if(editId===id)resetForm();toast('기록을 삭제했습니다.')};
+$('shotForm').addEventListener('submit',e=>{e.preventDefault();let o=values();if(!o.frame||Number(o.frame)<1){toast('컷 번호를 입력하세요.');return}if(records.some(r=>Number(r.frame)===Number(o.frame)&&r.id!==editId)){toast('이미 사용 중인 컷 번호입니다.');return}o.id=editId||crypto.randomUUID();if(editId)records=records.map(r=>r.id===editId?o:r);else records.push(o);saveAll();resetForm();toast('촬영 기록을 저장했습니다.')});
+$('resetForm').onclick=resetForm;
+$('sortAsc').onclick=()=>{records.sort((a,b)=>Number(a.frame)-Number(b.frame));saveAll();toast('컷 번호순으로 정렬했습니다.')};
+$('clearRecords').onclick=()=>{if(confirm('현재 롤의 모든 촬영 기록을 삭제할까요? 이 작업은 되돌릴 수 없습니다.')){records=[];saveAll();resetForm();toast('현재 롤 기록을 삭제했습니다.')}};
+metaFields.forEach(k=>$(k).addEventListener('change',()=>{localStorage.setItem(META,JSON.stringify(getMeta()));render()}));
+$('newRoll').onclick=()=>{if(records.length&&!confirm('현재 롤 기록을 내보냈는지 확인하세요. 새 롤을 시작하면 현재 롤 기록이 삭제됩니다. 계속할까요?'))return;records=[];metaFields.forEach(k=>{if(k==='filmName')$(k).value='';else if(k==='filmIso')$(k).value='';else if(k==='rollLength')$(k).value='36';else if(k==='camera')$(k).value='Rollei 35S';else if(k==='loadedDate')$(k).value=today();else $(k).value=k==='devType'?'미정':''});saveAll();resetForm();toast('새 롤을 시작했습니다.')};
+function columns(){return ['컷 번호','촬영 날짜','피사체 / 장소','조리개','셔터스피드','초점 거리(m)','노출 판단','촬영 환경','날씨 / 광원','플래시 사용','플래시 출력','플래시 기종','플래시 거리(m)','플래시 위치','촬영 메모','현상 후 결과']}
+function row(r){return [r.frame,r.shotDate,r.subject,r.aperture,r.shutter,r.focus,r.metering,r.light,r.weather,r.flashUsed?'사용':'미사용',r.flashPower,r.flashModel,r.flashDistance,r.flashPosition,r.notes,r.result]}
+function exportRows(){return [...records].sort((a,b)=>Number(a.frame)-Number(b.frame)).map(row)}
+function tsvEscape(v){return String(v??'').replace(/\t/g,' ').replace(/\r?\n/g,' ')}
+$('copyTsv').onclick=async()=>{let m=getMeta();let header=`필름: ${m.filmName} | ISO ${m.filmIso} | 카메라: ${m.camera}`;let t=[columns(),...exportRows()].map(r=>r.map(tsvEscape).join('\t')).join('\n');try{await navigator.clipboard.writeText(header+'\n'+t);toast('노션 표 데이터를 복사했습니다.')}catch{toast('클립보드 접근을 허용하거나 CSV를 이용하세요.')}};
+function download(name,content,type){let blob=new Blob(['\ufeff'+content],{type});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+$('downloadCsv').onclick=()=>{let m=getMeta(),rows=[['필름',m.filmName,'ISO',m.filmIso,'카메라',m.camera],columns(),...exportRows()];let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');download('rolli-log-'+today()+'.csv',csv,'text/csv;charset=utf-8')};
+$('downloadMd').onclick=()=>{let m=getMeta(),head=`# ${m.filmName||'Film Roll'} 촬영 기록\n\n- 카메라: ${m.camera}\n- 필름 ISO: ${m.filmIso}\n- 장착일: ${m.loadedDate}\n- 현상 방식: ${m.devType}\n- 현상소: ${m.labName}\n\n`;let rows=exportRows();let md=head+'| '+columns().join(' | ')+' |\n| '+columns().map(()=>':--').join(' | ')+' |\n'+rows.map(r=>'| '+r.map(v=>String(v??'').replace(/\|/g,'／').replace(/\n/g,' ')).join(' | ')+' |').join('\n');download('rolli-log-'+today()+'.md',md,'text/markdown;charset=utf-8')};
+$('flashUsed').addEventListener('change',()=>{$('flashPower').disabled=!$('flashUsed').checked;$('flashDistance').disabled=!$('flashUsed').checked;$('flashPosition').disabled=!$('flashUsed').checked;$('flashModel').disabled=!$('flashUsed').checked});$('flashUsed').dispatchEvent(new Event('change'));
+$('filmName').addEventListener('change',()=>{let n=$('filmName').value;let m=n.match(/(?:^|[^0-9])(50|80|100|200|400|800|1600|3200)(?:D|T|S|$)/i)||n.match(/(50|80|100|200|400|800|1600|3200)/);if(m)$('filmIso').value=m[1]});
+loadAll();$('frame').value=nextFrame();
 </script>
-</body></html>
+</body>
+</html>
