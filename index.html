@@ -31,6 +31,8 @@ textarea{min-height:76px;resize:vertical}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#151914}
 .btn.ghost{background:transparent}.btn.danger{color:var(--danger)}
 .btn:active{transform:translateY(1px)}
+.focus-presets{display:flex;gap:7px}
+.focus-preset{flex:1;padding:7px 10px;font-size:13px}
 .hint{font-size:11px;color:var(--muted);margin-top:5px}
 .film-card{display:grid;gap:12px}
 .roll-progress{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:14px}
@@ -100,7 +102,14 @@ td.subject{white-space:normal;min-width:140px}
   <div class="field wide"><label for="subject">피사체 / 장소</label><input id="subject" placeholder="예: 성수동 골목, 단풍나무"></div>
   <div class="field"><label for="aperture">조리개</label><select id="aperture"><option>f/2.8</option><option>f/4</option><option selected>f/5.6</option><option>f/8</option><option>f/11</option><option>f/16</option><option>f/22</option></select></div>
   <div class="field"><label for="shutter">셔터스피드</label><select id="shutter"><option>1초</option><option>1/2</option><option>1/4</option><option>1/8</option><option>1/15</option><option selected>1/30</option><option>1/60</option><option>1/125</option><option>1/250</option><option>1/500</option></select></div>
-  <div class="field"><label for="focus">초점 거리 (m)</label><input id="focus" type="number" min="0.3" max="10" step="0.1" placeholder="예: 3.0"></div>
+  <div class="field">
+   <label for="focus">초점 거리 (m)</label>
+   <input id="focus" type="text" inputmode="decimal" placeholder="예: 3.0">
+   <div class="focus-presets" aria-label="초점 거리 빠른 입력">
+    <button class="btn focus-preset" type="button" data-focus-value="∞">∞</button>
+    <button class="btn focus-preset" type="button" data-focus-value="6~∞">6~∞</button>
+   </div>
+  </div>
   <div class="field"><label for="metering">노출 판단</label><select id="metering"><option>내장 노출계</option><option>외부 노출계</option><option>Sunny 16</option><option>경험 / 추정</option><option>기타</option></select></div>
   <div class="field"><label for="light">촬영 환경</label><select id="light"><option>맑음 / 직사광</option><option>맑음 / 그늘</option><option>흐림</option><option>실내</option><option>야간</option><option>역광</option><option>혼합광</option></select></div>
   <div class="field"><label for="weather">날씨 / 광원</label><input id="weather" placeholder="예: 창가 자연광"></div>
@@ -164,6 +173,10 @@ window.editRecord=id=>{let r=records.find(x=>x.id===id);if(!r)return;setForm(r);
 window.deleteRecord=id=>{if(!confirm('이 컷 기록을 삭제할까요?'))return;records=records.filter(r=>r.id!==id);saveAll();if(editId===id)resetForm();toast('기록을 삭제했습니다.')};
 $('shotForm').addEventListener('submit',e=>{e.preventDefault();let o=values();if(!o.frame||Number(o.frame)<1){toast('컷 번호를 입력하세요.');return}if(records.some(r=>Number(r.frame)===Number(o.frame)&&r.id!==editId)){toast('이미 사용 중인 컷 번호입니다.');return}o.id=editId||crypto.randomUUID();if(editId)records=records.map(r=>r.id===editId?o:r);else records.push(o);saveAll();resetForm();toast('촬영 기록을 저장했습니다.')});
 $('resetForm').onclick=resetForm;
+// 초점 거리 프리셋: 무한대 및 6m~무한대 구간을 빠르게 입력합니다.
+document.querySelectorAll('[data-focus-value]').forEach(btn=>{
+ btn.addEventListener('click',()=>{$('focus').value=btn.dataset.focusValue;$('focus').focus()});
+});
 $('sortAsc').onclick=()=>{records.sort((a,b)=>Number(a.frame)-Number(b.frame));saveAll();toast('컷 번호순으로 정렬했습니다.')};
 $('clearRecords').onclick=()=>{if(confirm('현재 롤의 모든 촬영 기록을 삭제할까요? 이 작업은 되돌릴 수 없습니다.')){records=[];saveAll();resetForm();toast('현재 롤 기록을 삭제했습니다.')}};
 metaFields.forEach(k=>$(k).addEventListener('change',()=>{localStorage.setItem(META,JSON.stringify(getMeta()));render()}));
